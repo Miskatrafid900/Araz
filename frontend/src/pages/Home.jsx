@@ -9,8 +9,8 @@ export default function Home() {
   const [categories, setCategories] = useState([])
 
   useEffect(() => {
-    api.get('/catalog/products/').then((r) => setProducts(r.data.results)).catch(() => {})
-    api.get('/catalog/categories/').then((r) => setCategories(r.data)).catch(() => {})
+    api.get('/catalog/products/').then((r) => setProducts(r.data?.results ?? [])).catch(() => {})
+    api.get('/catalog/categories/').then((r) => setCategories(Array.isArray(r.data) ? r.data : [])).catch(() => {})
   }, [])
 
   return (

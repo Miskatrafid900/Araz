@@ -18,7 +18,8 @@ export default function AdminPayouts() {
     const params = status ? { status } : {}
     api
       .get('/admin/payouts/', { params })
-      .then((r) => setRows(r.data.results))
+      .then((r) => setRows(r.data?.results ?? []))
+      .catch(() => setRows([]))
       .finally(() => setLoading(false))
   }
   useEffect(load, [status])

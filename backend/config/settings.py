@@ -149,21 +149,39 @@ SIMPLE_JWT = {
 
 # --- CORS ---------------------------------------------------------------
 
+FRONTEND_URL = config('FRONTEND_URL', default='http://localhost:5173')
+
 CORS_ALLOWED_ORIGINS = config(
     'CORS_ALLOWED_ORIGINS',
     default='http://localhost:5173',
     cast=Csv(),
 )
-FRONTEND_URL = config('FRONTEND_URL', default='http://localhost:5173')
+# The primary frontend is always allowed, so setting FRONTEND_URL alone is
+# enough for the production domain — no need to repeat it in both vars.
+if FRONTEND_URL and FRONTEND_URL not in CORS_ALLOWED_ORIGINS:
+    CORS_ALLOWED_ORIGINS.append(FRONTEND_URL)
+
+# Vercel serves each deploy from a rotating hostname (araz-<hash>-*.vercel.app,
+# araz-git-<branch>-*.vercel.app) that exact-match origins can't cover. Provide
+# regex patterns so preview + production URLs are all accepted. Set
+# CORS_ALLOWED_ORIGIN_REGEXES in the environment (comma-separated) to match your
+# Vercel project, e.g.  ^https://araz-.*\.vercel\.app$
+CORS_ALLOWED_ORIGIN_REGEXES = config(
+    'CORS_ALLOWED_ORIGIN_REGEXES',
+    default='',
+    cast=Csv(),
+)
 
 # Browsers require the exact scheme+host for CSRF-protected POSTs (e.g. the
 # Django admin login) served over HTTPS. Trust the frontend, any explicitly
 # configured origins, and the Railway domain.
 CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', default='', cast=Csv())
-if FRONTEND_URL:
+if FRONTEND_URL and FRONTEND_URL not in CSRF_TRUSTED_ORIGINS:
     CSRF_TRUSTED_ORIGINS.append(FRONTEND_URL)
 if RAILWAY_PUBLIC_DOMAIN:
-    CSRF_TRUSTED_ORIGINS.append(f'https://{RAILWAY_PUBLIC_DOMAIN}')
+    railway_origin = f'https://{RAILWAY_PUBLIC_DOMAIN}'
+    if railway_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(railway_origin)
 
 
 # --- Internationalization ----------------------------------------------

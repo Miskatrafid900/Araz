@@ -38,7 +38,20 @@ api.interceptors.request.use((config) => {
 // fails, clear tokens and let the caller/route guard redirect to login.
 let refreshing = null
 api.interceptors.response.use(
-  (res) => res,
+  (res) => {
+    // A same-origin misconfig (empty VITE_API_URL) plus the SPA catch-all
+    // rewrite makes /api/* return index.html with a 200. That would otherwise
+    // resolve here and let callers read `.results` off an HTML string, which
+    // white-screens the app. Treat an HTML body as a failure so the caller's
+    // .catch handler runs instead.
+    const contentType = res.headers?.['content-type'] || ''
+    if (typeof res.data === 'string' && contentType.includes('text/html')) {
+      return Promise.reject(
+        new Error('Expected JSON from the API but got HTML — is VITE_API_URL set correctly?'),
+      )
+    }
+    return res
+  },
   async (error) => {
     const original = error.config
     const status = error.response?.status

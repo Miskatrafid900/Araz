@@ -25,7 +25,7 @@ export default function VendorProducts() {
 
   const load = () => {
     api.get('/vendor/profile/').then((r) => setProfile(r.data)).catch(() => {})
-    api.get('/vendor/products/').then((r) => setProducts(r.data.results)).catch(() => {})
+    api.get('/vendor/products/').then((r) => setProducts(r.data?.results ?? [])).catch(() => {})
     api.get('/catalog/categories/').then((r) => setCategories(r.data)).catch(() => {})
   }
   useEffect(load, [])

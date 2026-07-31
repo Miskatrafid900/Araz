@@ -17,7 +17,8 @@ export default function AdminVendors() {
     const params = status ? { verification_status: status } : {}
     api
       .get('/admin/vendors/', { params })
-      .then((r) => setRows(r.data.results))
+      .then((r) => setRows(r.data?.results ?? []))
+      .catch(() => setRows([]))
       .finally(() => setLoading(false))
   }
   useEffect(load, [status])

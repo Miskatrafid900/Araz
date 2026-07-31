@@ -25,7 +25,7 @@ export default function Products() {
     if (ordering) query.ordering = ordering
     api
       .get('/catalog/products/', { params: query })
-      .then((r) => setData(r.data))
+      .then((r) => setData({ results: r.data?.results ?? [], count: r.data?.count ?? 0 }))
       .catch(() => setData({ results: [], count: 0 }))
       .finally(() => setLoading(false))
   }, [search, category, ordering])

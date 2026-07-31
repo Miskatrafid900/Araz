@@ -20,7 +20,7 @@ export default function Storefront() {
     ])
       .then(([v, p]) => {
         setVendor(v.data)
-        setProducts(p.data.results ?? p.data)
+        setProducts(p.data?.results ?? (Array.isArray(p.data) ? p.data : []))
         setStatus('ready')
       })
       .catch(() => setStatus('missing'))

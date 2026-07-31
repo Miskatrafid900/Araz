@@ -13,7 +13,7 @@ export default function AdminUsers() {
   const load = () => {
     setLoading(true)
     const params = role ? { role } : {}
-    api.get('/admin/users/', { params }).then((r) => setRows(r.data.results)).finally(() => setLoading(false))
+    api.get('/admin/users/', { params }).then((r) => setRows(r.data?.results ?? [])).catch(() => setRows([])).finally(() => setLoading(false))
   }
   useEffect(load, [role])
 
