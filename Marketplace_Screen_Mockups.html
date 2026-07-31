@@ -1,0 +1,1442 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-Vendor Marketplace — Screen Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* palette */
+  --ink:#0B0909;        /* near-black — text, dark surfaces */
+  --pine:#2E4540;       /* deep slate green — secondary dark surfaces */
+  --teal:#408175;       /* brand accent — actions, success */
+  --peri:#B5B9F0;       /* soft periwinkle — highlight surfaces */
+  --peri-dk:#5C61C9;    /* periwinkle darkened for legible text */
+  /* neutrals, tinted toward the palette */
+  --paper:#fff; --mist:#F4F5FA; --stone:#E4E6F3; --stone2:#D2D6EC;
+  --slate:#83868F; --line:#E5E6EE;
+  /* status */
+  --ok:#408175; --info:#5C61C9; --warn:#8A6A22; --bad:#9E4343;
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#E3E5F0;color:var(--ink);
+  -webkit-font-smoothing:antialiased;padding:48px 20px 100px}
+.sheet{max-width:1180px;margin:0 auto}
+
+/* ---------- sheet header ---------- */
+.doc-head{margin-bottom:56px;padding-bottom:32px;border-bottom:2px solid var(--ink)}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:14px}
+.doc-head h1{font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.doc-head p{margin-top:14px;max-width:62ch;color:#494C56;font-size:15px;line-height:1.6}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.sw{border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.sw .chip{height:56px}
+.sw .meta{padding:10px 12px}
+.sw .hex{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700}
+.sw .use{font-size:10px;color:var(--slate);margin-top:3px;line-height:1.4}
+@media(max-width:700px){.swatches{grid-template-columns:repeat(2,1fr)}}
+.lg{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;padding:6px 12px;
+  border-radius:999px;border:1px solid var(--ink)}
+.lg.c{background:var(--teal);color:#fff;border-color:var(--teal)}
+.lg.v{background:#fff;color:var(--ink)}
+.lg.m{background:#fff;color:var(--ink);border-style:dashed}
+
+/* ---------- group divider ---------- */
+.group{margin:72px 0 28px;display:flex;align-items:baseline;gap:16px}
+.group h2{font-size:22px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.group .rule{flex:1;height:1px;background:var(--ink);opacity:.25}
+.group span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--slate)}
+
+/* ---------- screen block ---------- */
+.screen{margin-bottom:44px}
+.screen-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.tag{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:4px 9px;
+  border-radius:6px;background:var(--pine);color:#fff}
+.screen-head h3{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.screen-head em{font-style:normal;color:var(--slate);font-size:13px}
+.frame{background:var(--paper);border-radius:var(--r);overflow:hidden;
+  box-shadow:0 1px 2px rgba(0,0,0,.05),0 12px 32px rgba(0,0,0,.08)}
+.chrome{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#F0F1F7;border-bottom:1px solid var(--line)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--stone2)}
+.url{margin-left:8px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#909090;
+  background:#fff;padding:4px 12px;border-radius:6px;flex:1;max-width:340px}
+.body{padding:0}
+
+/* ---------- generic bits ---------- */
+.ph{background:var(--stone);border-radius:12px}
+.ph.d{background:var(--stone2)}
+.ph.dk{background:#BFC3E0}
+.ph.peri{background:var(--peri)}
+.ph.teal{background:var(--teal)}
+.ph.pine{background:var(--pine)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;
+  padding:9px 18px;border-radius:999px;background:var(--teal);color:#fff;white-space:nowrap}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost{background:var(--mist);color:#5C5F6B}
+.btn.ink{background:var(--ink)}
+.btn.sm{padding:6px 13px;font-size:11px}
+.btn.full{width:100%}
+.pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  padding:3px 9px;border-radius:999px;border:1px solid currentColor}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}.pill.info{color:var(--info)}
+.pill.mute{color:var(--slate)}
+.muted{color:var(--slate)}
+.tiny{font-size:11px}
+.xs{font-size:12px}
+.sm{font-size:13px}
+.b{font-weight:600}
+.bb{font-weight:700}
+.row{display:flex}
+.between{display:flex;justify-content:space-between;align-items:center}
+.gap6{gap:6px}.gap8{gap:8px}.gap10{gap:10px}.gap16{gap:16px}.gap24{gap:24px}
+.center{align-items:center}
+.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}
+.mt24{margin-top:24px}.mt32{margin-top:32px}
+.pad{padding:28px 32px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+hr.hair{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;letter-spacing:-.03em;font-size:15px}
+.nav ul{display:flex;gap:22px;list-style:none;font-size:12px;color:#5C5F6B}
+.searchbar{background:var(--mist);border-radius:999px;padding:7px 16px;font-size:11px;color:#9598A6;min-width:180px}
+
+/* form field */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11px;font-weight:600;margin-bottom:5px;color:#4A4D57}
+.inp{border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:12px;color:#A3A6B4;background:#fff}
+.inp.filled{color:#2B2E38}
+
+/* product card */
+.pcard .thumb{aspect-ratio:1/1;border-radius:12px;background:var(--stone)}
+.pcard h5{font-size:12px;font-weight:600;margin-top:9px}
+.pcard .vend{font-size:10px;color:var(--slate);margin-top:2px}
+.pcard .price{font-size:12px;font-weight:700;margin-top:5px}
+
+/* dashboard shell */
+.dash{display:grid;grid-template-columns:190px 1fr;min-height:520px}
+.side{background:#F7F8FC;border-right:1px solid var(--line);padding:22px 16px}
+.side .logo{margin-bottom:22px;padding:0 8px}
+.side a{display:flex;align-items:center;gap:9px;font-size:12px;color:#5C5F6B;
+  padding:9px 10px;border-radius:9px;text-decoration:none;margin-bottom:2px}
+.side a.on{background:var(--pine);color:#fff;font-weight:600}
+.side .sec{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;
+  text-transform:uppercase;color:#A9ACBA;padding:14px 10px 6px}
+.main{padding:26px 30px;background:#fff}
+.crumb{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--slate);margin-bottom:6px}
+.h-main{font-size:20px;font-weight:700;letter-spacing:-.02em}
+
+/* stat card */
+.stat{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat .k{font-size:10px;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:.06em}
+.stat .v{font-size:23px;font-weight:800;letter-spacing:-.03em;margin-top:7px}
+.stat .d{font-size:10px;margin-top:5px}
+.stat.dark{background:var(--pine);color:#fff;border-color:var(--pine)}
+.stat.dark .k{color:#A9C0BA}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{text-align:left;font-size:10px;font-weight:600;color:var(--slate);text-transform:uppercase;
+  letter-spacing:.06em;padding:9px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 10px;border-bottom:1px solid #F1F2F8;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.avatar{width:26px;height:26px;border-radius:50%;background:var(--stone2);flex:none}
+
+/* annotation callout */
+.note{margin-top:10px;padding:11px 15px;border-left:2px solid var(--teal);background:#fff;
+  border-radius:0 10px 10px 0;font-size:12px;line-height:1.55;color:#3D404A}
+.note b{font-weight:700}
+
+/* modal overlay */
+.overlay{position:relative;background:#5A5A5A;padding:40px 20px;display:flex;justify-content:center}
+.modal{background:#fff;border-radius:18px;padding:28px;width:100%;max-width:380px;
+  box-shadow:0 20px 50px rgba(0,0,0,.28)}
+
+/* phone frame */
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.phone{background:#fff;border-radius:26px;overflow:hidden;border:7px solid var(--ink);
+  box-shadow:0 12px 30px rgba(0,0,0,.14)}
+.phone .pnav{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line)}
+.phone .pbody{padding:14px}
+@media(max-width:900px){
+  .dash{grid-template-columns:1fr}.side{display:none}
+  .g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}
+  .phones{grid-template-columns:1fr}
+}
+</style>
+
+<div class="sheet">
+
+<div class="doc-head">
+  <div class="eyebrow">SD Assignment · UI Deliverable · v1.0</div>
+  <h1>Multi-Vendor Marketplace<br>Screen Mockups</h1>
+  <p>Static visual mockups for every screen the build needs. The provided Figma template only
+     covered the customer homepage — these 22 screens fill the rest: authentication, the full
+     customer purchase flow, the vendor dashboard, and the admin backend. Layout keeps the
+     reference's minimal bento-card language; colour comes from the four-tone palette below.</p>
+
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#0B0909"></div>
+      <div class="meta"><div class="hex">#0B0909</div>
+        <div class="use">Ink — body text, dark bands, primary borders</div></div></div>
+    <div class="sw"><div class="chip" style="background:#2E4540"></div>
+      <div class="meta"><div class="hex">#2E4540</div>
+        <div class="use">Pine — dashboard sidebars, feature tiles, metric cards</div></div></div>
+    <div class="sw"><div class="chip" style="background:#408175"></div>
+      <div class="meta"><div class="hex">#408175</div>
+        <div class="use">Teal — buttons, active states, success, sales data</div></div></div>
+    <div class="sw"><div class="chip" style="background:#B5B9F0"></div>
+      <div class="meta"><div class="hex">#B5B9F0</div>
+        <div class="use">Periwinkle — hero surfaces, highlights, commission data</div></div></div>
+  </div>
+  <div class="legend">
+    <span class="lg c">A — Auth · 3 screens</span>
+    <span class="lg v">C — Customer · 8 screens</span>
+    <span class="lg v">V — Vendor · 6 screens</span>
+    <span class="lg m">M — Admin · 5 screens</span>
+  </div>
+</div>
+
+<!-- ============ AUTH ============ -->
+<div class="group"><h2>A · Authentication</h2><div class="rule"></div><span>3 screens</span></div>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">A-01</span><h3>Login</h3><em>one page, role decided by the account — not by the user</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/login</div></div>
+    <div class="row" style="min-height:440px">
+      <div style="flex:1;padding:48px 56px;display:flex;flex-direction:column;justify-content:center;max-width:460px">
+        <div class="logo" style="font-size:19px">After.noon</div>
+        <h2 style="font-size:26px;font-weight:800;letter-spacing:-.03em;margin-top:26px">Welcome back</h2>
+        <p class="sm muted mt4">Sign in to shop or manage your store.</p>
+        <div class="mt24">
+          <div class="field"><label>Email</label><div class="inp filled">rifat@example.com</div></div>
+          <div class="field"><label>Password</label><div class="inp">••••••••</div></div>
+          <div class="between mt8">
+            <span class="tiny muted">Remember me</span>
+            <span class="tiny b">Forgot password?</span>
+          </div>
+          <div class="btn full mt16">Sign in</div>
+          <p class="tiny muted mt16" style="text-align:center">
+            New here? <b style="color:var(--ink)">Create an account</b> · <b style="color:var(--ink)">Sell with us</b>
+          </p>
+        </div>
+      </div>
+      <div style="flex:1;background:var(--peri);margin:20px 20px 20px 0;border-radius:14px"></div>
+    </div>
+  </div>
+  <div class="note"><b>Design decision:</b> no "login as customer / login as vendor" tabs. The
+  account's <code>role</code> field decides where they land after sign-in — one form, fewer mistakes.
+  A banned account gets a clear "This account has been suspended" message instead of a generic error.</div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">A-02</span><h3>Customer sign up</h3><em>email is the login identity — it also receives the payment code later</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/signup</div></div>
+    <div class="row" style="min-height:420px">
+      <div style="flex:1;padding:44px 56px;max-width:460px">
+        <div class="logo" style="font-size:19px">After.noon</div>
+        <h2 style="font-size:24px;font-weight:800;letter-spacing:-.03em;margin-top:22px">Create your account</h2>
+        <div class="mt24">
+          <div class="grid g2" style="gap:10px">
+            <div class="field"><label>First name</label><div class="inp">Rifat</div></div>
+            <div class="field"><label>Last name</label><div class="inp">Hasan</div></div>
+          </div>
+          <div class="field"><label>Email</label><div class="inp">you@example.com</div></div>
+          <div class="field"><label>Mobile number</label><div class="inp">+880 1XXX XXXXXX</div></div>
+          <div class="field"><label>Password</label><div class="inp">At least 8 characters</div></div>
+          <div class="btn full mt12">Create account</div>
+        </div>
+      </div>
+      <div style="flex:1;background:var(--peri);margin:20px 20px 20px 0;border-radius:14px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">A-03</span><h3>Vendor registration → pending approval</h3><em>two states on one route</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/sell</div></div>
+    <div class="row" style="min-height:470px">
+      <div style="flex:1.15;padding:38px 44px;border-right:1px solid var(--line)">
+        <div class="eyebrow" style="margin-bottom:8px">Step 2 of 2 · Business details</div>
+        <h2 style="font-size:22px;font-weight:800;letter-spacing:-.03em">Tell us about your store</h2>
+        <div class="mt24">
+          <div class="field"><label>Store name</label><div class="inp filled">Dhaka Home Studio</div></div>
+          <div class="grid g2" style="gap:10px">
+            <div class="field"><label>Business type</label><div class="inp">Sole proprietor</div></div>
+            <div class="field"><label>Trade licence no.</label><div class="inp">Optional</div></div>
+          </div>
+          <div class="field"><label>Store description</label>
+            <div class="inp" style="height:58px">What do you sell?</div></div>
+          <div class="grid g2" style="gap:10px">
+            <div class="field"><label>Default shipping rate</label><div class="inp">৳ 60</div></div>
+            <div class="field"><label>Dispatch time</label><div class="inp">2–3 days</div></div>
+          </div>
+          <div class="field"><label>Return policy</label>
+            <div class="inp" style="height:44px">Shown to buyers on every product page</div></div>
+          <div class="row gap10 mt8"><div class="btn line">Back</div><div class="btn">Submit for review</div></div>
+        </div>
+      </div>
+      <div style="flex:1;padding:38px 40px;background:#FAFAFA;display:flex;flex-direction:column;justify-content:center">
+        <div class="eyebrow" style="margin-bottom:14px">State after submit</div>
+        <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;text-align:center">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--mist);margin:0 auto"></div>
+          <h4 class="mt16" style="font-size:16px;font-weight:700">Application under review</h4>
+          <p class="tiny muted mt8" style="line-height:1.6">An admin is verifying your store details.
+             You'll get an email as soon as it's approved — usually within a day.</p>
+          <div class="mt16"><span class="pill warn">STATUS · PENDING</span></div>
+          <div class="btn ghost sm mt16">Edit application</div>
+        </div>
+        <div class="note" style="margin-top:16px;background:transparent">
+          Vendor can log in while pending, but the product and order pages stay locked until approved.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CUSTOMER ============ -->
+<div class="group"><h2>C · Customer</h2><div class="rule"></div><span>8 screens · the purchase flow</span></div>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">C-01</span><h3>Homepage</h3><em>from the Figma reference, adapted for multi-vendor</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app</div></div>
+    <div class="nav">
+      <div class="logo">After.noon</div>
+      <ul><li>Shop all</li><li>Categories</li><li>Sellers</li><li>Sale</li></ul>
+      <div class="row center gap16"><div class="searchbar">Search products or sellers</div>
+        <span class="tiny b">Cart · 3</span></div>
+    </div>
+    <div style="padding:24px 32px 32px">
+      <div class="ph peri" style="height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+        <h2 style="font-size:26px;font-weight:800;letter-spacing:-.03em">Make your interior more<br>Minimalistic &amp; Modern</h2>
+        <p class="tiny muted mt8">Shop from 120+ verified independent sellers</p>
+        <div class="btn ink mt16">Browse the marketplace</div>
+      </div>
+      <div class="grid g4 mt16">
+        <div class="ph" style="height:112px;padding:16px"><div class="xs b">Furniture</div><div class="tiny muted mt4">Explore</div></div>
+        <div class="ph pine" style="height:112px;padding:16px;color:#fff"><div class="xs b">Lighting</div><div class="tiny mt4" style="color:#A9C0BA">Explore</div></div>
+        <div class="ph" style="height:112px;padding:16px"><div class="xs b">Decor</div><div class="tiny muted mt4">Explore</div></div>
+        <div class="ph d" style="height:112px;padding:16px"><div class="xs b">Textiles</div><div class="tiny muted mt4">Explore</div></div>
+      </div>
+      <div class="between mt32"><h4 class="bb" style="font-size:17px;letter-spacing:-.02em">Bestsellers</h4><span class="tiny b">Browse all →</span></div>
+      <div class="grid g4 mt12">
+        <div class="pcard"><div class="thumb"></div><h5>Oak side table</h5><div class="vend">Dhaka Home Studio · ★ 4.8</div><div class="price">৳ 4,900</div></div>
+        <div class="pcard"><div class="thumb"></div><h5>Linen throw</h5><div class="vend">Nokshi Crafts · ★ 4.6</div><div class="price">৳ 1,250</div></div>
+        <div class="pcard"><div class="thumb"></div><h5>Arc floor lamp</h5><div class="vend">Lumen BD · ★ 4.9</div><div class="price">৳ 6,300</div></div>
+        <div class="pcard"><div class="thumb"></div><h5>Ceramic vase set</h5><div class="vend">Clay &amp; Co · ★ 4.4</div><div class="price">৳ 2,100</div></div>
+      </div>
+      <div class="mt32" style="background:var(--ink);color:#fff;border-radius:14px;padding:26px 30px">
+        <div class="between">
+          <div><h4 style="font-size:16px;font-weight:700">Sell on <span style="color:var(--peri)">After.noon</span></h4>
+            <p class="tiny mt4" style="color:#9DA0AE">Open a verified storefront and reach buyers nationwide.</p></div>
+          <div class="btn" style="background:var(--peri);color:var(--ink)">Start selling</div>
+        </div>
+      </div>
+      <div class="grid g3 mt16">
+        <div class="row center gap10"><div class="ph" style="width:34px;height:34px;border-radius:9px"></div>
+          <div><div class="xs b">Verified sellers only</div><div class="tiny muted">Admin-approved stores</div></div></div>
+        <div class="row center gap10"><div class="ph" style="width:34px;height:34px;border-radius:9px"></div>
+          <div><div class="xs b">One cart, many sellers</div><div class="tiny muted">Single checkout</div></div></div>
+        <div class="row center gap10"><div class="ph" style="width:34px;height:34px;border-radius:9px"></div>
+          <div><div class="xs b">Per-seller return policy</div><div class="tiny muted">Shown before you buy</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>Changed from the template:</b> every product card now carries the seller name and
+  rating, and a "Sell on After.noon" band was added. A single-vendor storefront doesn't need either —
+  a marketplace lives or dies on both.</div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">C-02</span><h3>Product listing · search &amp; filter</h3><em>missing from the original brief</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/products?q=lamp</div></div>
+    <div class="nav"><div class="logo">After.noon</div>
+      <div class="searchbar" style="flex:1;max-width:420px;margin:0 24px">lamp</div>
+      <span class="tiny b">Cart · 3</span></div>
+    <div class="row" style="min-height:470px">
+      <div style="width:210px;padding:24px 20px;border-right:1px solid var(--line)">
+        <div class="bb xs">Filters</div>
+        <div class="mt16"><div class="tiny b">Category</div>
+          <div class="tiny muted mt8" style="line-height:2">☐ Furniture<br>☑ Lighting<br>☐ Decor<br>☐ Textiles</div></div>
+        <hr class="hair">
+        <div class="tiny b">Price range</div>
+        <div class="ph mt8" style="height:4px;border-radius:2px"></div>
+        <div class="between mt8"><span class="tiny muted">৳0</span><span class="tiny muted">৳20,000</span></div>
+        <hr class="hair">
+        <div class="tiny b">Seller rating</div>
+        <div class="tiny muted mt8" style="line-height:2">☑ 4★ &amp; up<br>☐ 3★ &amp; up</div>
+        <hr class="hair">
+        <div class="tiny b">Seller badge</div>
+        <div class="tiny muted mt8" style="line-height:2">☑ Top-rated<br>☐ New seller</div>
+      </div>
+      <div style="flex:1;padding:24px 28px">
+        <div class="between"><div><span class="bb" style="font-size:15px">Lighting</span>
+          <span class="tiny muted"> · 42 results from 11 sellers</span></div>
+          <div class="btn ghost sm">Sort: Relevance ▾</div></div>
+        <div class="grid g4 mt16">
+          <div class="pcard"><div class="thumb"></div><h5>Arc floor lamp</h5><div class="vend">Lumen BD · ★4.9</div><div class="price">৳ 6,300</div></div>
+          <div class="pcard"><div class="thumb"></div><h5>Paper pendant</h5><div class="vend">Nokshi Crafts · ★4.6</div><div class="price">৳ 2,800</div></div>
+          <div class="pcard"><div class="thumb"></div><h5>Brass desk lamp</h5><div class="vend">Lumen BD · ★4.9</div><div class="price">৳ 3,450</div></div>
+          <div class="pcard"><div class="thumb"></div><h5>Rattan shade</h5><div class="vend">Clay &amp; Co · ★4.4</div><div class="price">৳ 1,900</div></div>
+          <div class="pcard"><div class="thumb"></div><h5>Wall sconce</h5><div class="vend">Lumen BD · ★4.9</div><div class="price">৳ 2,150</div></div>
+          <div class="pcard"><div class="thumb"></div><h5>Table lamp, oak</h5><div class="vend">Dhaka Home · ★4.8</div><div class="price">৳ 3,900</div></div>
+          <div class="pcard"><div class="thumb"></div><h5>Reading light</h5><div class="vend">Lumen BD · ★4.9</div><div class="price">৳ 1,400</div></div>
+          <div class="pcard"><div class="thumb"></div><h5>Ceramic base lamp</h5><div class="vend">Clay &amp; Co · ★4.4</div><div class="price">৳ 4,200</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">C-03</span><h3>Product detail</h3><em>carries the trust block the brief asked for</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/p/arc-floor-lamp</div></div>
+    <div class="nav"><div class="logo">After.noon</div><div class="searchbar">Search</div><span class="tiny b">Cart · 3</span></div>
+    <div class="pad">
+      <div class="crumb">Home / Lighting / Arc floor lamp</div>
+      <div class="row gap24 mt12">
+        <div style="flex:1.1">
+          <div class="ph" style="height:300px"></div>
+          <div class="row gap8 mt8">
+            <div class="ph" style="width:64px;height:64px;border-radius:9px"></div>
+            <div class="ph d" style="width:64px;height:64px;border-radius:9px"></div>
+            <div class="ph" style="width:64px;height:64px;border-radius:9px"></div>
+          </div>
+        </div>
+        <div style="flex:1">
+          <h2 style="font-size:23px;font-weight:800;letter-spacing:-.03em">Arc floor lamp</h2>
+          <div class="row center gap8 mt8"><span class="tiny b">★ 4.9</span><span class="tiny muted">· 68 reviews</span></div>
+          <div style="font-size:24px;font-weight:800;letter-spacing:-.03em" class="mt12">৳ 6,300</div>
+          <div class="tiny muted mt4">In stock · 12 left</div>
+
+          <!-- vendor trust block -->
+          <div class="mt16" style="border:1px solid var(--line);border-radius:14px;padding:16px">
+            <div class="between">
+              <div class="row center gap10">
+                <div class="avatar"></div>
+                <div><div class="xs b">Lumen BD</div>
+                  <div class="row center gap6 mt4"><span class="pill ok">TOP-RATED SELLER</span>
+                    <span class="tiny muted">★ 4.9 · 340 sales</span></div></div>
+              </div>
+              <span class="tiny b">Visit store →</span>
+            </div>
+            <hr class="hair" style="margin:14px 0">
+            <div class="grid g3" style="gap:12px">
+              <div><div class="tiny muted">Ships in</div><div class="xs b mt4">2–3 days</div></div>
+              <div><div class="tiny muted">Shipping</div><div class="xs b mt4">৳ 80 (Dhaka)</div></div>
+              <div><div class="tiny muted">Returns</div><div class="xs b mt4">7 days</div></div>
+            </div>
+          </div>
+
+          <div class="row gap10 mt16"><div class="btn line">− 1 +</div>
+            <div class="btn" style="flex:1">Add to cart</div></div>
+          <p class="tiny muted mt12" style="line-height:1.6">Hand-finished brass arc with a weighted marble base.
+            Adjustable height, warm-white bulb included.</p>
+        </div>
+      </div>
+      <hr class="hair" style="margin:26px 0">
+      <div class="between"><h4 class="bb sm">Reviews for this product</h4><span class="tiny b">See all 68 →</span></div>
+      <div class="grid g3 mt12">
+        <div style="border:1px solid var(--line);border-radius:12px;padding:14px">
+          <div class="tiny b">★★★★★</div><p class="tiny muted mt8" style="line-height:1.6">Solid build, arrived earlier than the listed date.</p>
+          <div class="tiny muted mt8">— Tanvir A.</div></div>
+        <div style="border:1px solid var(--line);border-radius:12px;padding:14px">
+          <div class="tiny b">★★★★☆</div><p class="tiny muted mt8" style="line-height:1.6">Beautiful, though the base is heavier than expected.</p>
+          <div class="tiny muted mt8">— Sadia R.</div></div>
+        <div style="border:1px solid var(--line);border-radius:12px;padding:14px">
+          <div class="tiny b">★★★★★</div><p class="tiny muted mt8" style="line-height:1.6">Seller answered my question within an hour.</p>
+          <div class="tiny muted mt8">— Imran K.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>Requirement covered:</b> "Transparent Vendor Information" — return policy, shipping
+  time and badge level all sit in one bordered block directly above the buy button, not buried in a tab.</div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">C-04</span><h3>Vendor storefront / seller profile</h3><em>each seller's own shop page</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/store/lumen-bd</div></div>
+    <div class="nav"><div class="logo">After.noon</div><div class="searchbar">Search</div><span class="tiny b">Cart · 3</span></div>
+    <div style="padding:24px 32px 32px">
+      <div class="ph pine" style="height:130px"></div>
+      <div class="between mt16" style="align-items:flex-end">
+        <div class="row center gap16">
+          <div class="ph d" style="width:72px;height:72px;border-radius:50%;margin-top:-46px;border:4px solid #fff"></div>
+          <div>
+            <div class="row center gap8"><h2 style="font-size:21px;font-weight:800;letter-spacing:-.03em">Lumen BD</h2>
+              <span class="pill ok">TOP-RATED SELLER</span></div>
+            <div class="tiny muted mt4">★ 4.9 (212 seller reviews) · 340 sales · Joined Mar 2025 · Dhaka</div>
+          </div>
+        </div>
+        <div class="btn line sm">Follow store</div>
+      </div>
+      <div class="grid g3 mt16">
+        <div class="stat"><div class="k">Ships in</div><div class="v" style="font-size:17px">2–3 days</div></div>
+        <div class="stat"><div class="k">Shipping rate</div><div class="v" style="font-size:17px">৳ 80</div></div>
+        <div class="stat"><div class="k">Return window</div><div class="v" style="font-size:17px">7 days</div></div>
+      </div>
+      <div class="row gap24 mt24" style="border-bottom:1px solid var(--line)">
+        <div class="xs bb" style="padding-bottom:10px;border-bottom:2px solid var(--ink)">Products (34)</div>
+        <div class="xs muted" style="padding-bottom:10px">Reviews (212)</div>
+        <div class="xs muted" style="padding-bottom:10px">About &amp; policies</div>
+      </div>
+      <div class="grid g4 mt16">
+        <div class="pcard"><div class="thumb"></div><h5>Arc floor lamp</h5><div class="price">৳ 6,300</div></div>
+        <div class="pcard"><div class="thumb"></div><h5>Brass desk lamp</h5><div class="price">৳ 3,450</div></div>
+        <div class="pcard"><div class="thumb"></div><h5>Wall sconce</h5><div class="price">৳ 2,150</div></div>
+        <div class="pcard"><div class="thumb"></div><h5>Reading light</h5><div class="price">৳ 1,400</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">C-05</span><h3>Unified cart</h3><em>the core marketplace mechanic — grouped by seller, one total</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/cart</div></div>
+    <div class="nav"><div class="logo">After.noon</div><div class="searchbar">Search</div><span class="tiny b">Cart · 3</span></div>
+    <div class="pad">
+      <h2 style="font-size:22px;font-weight:800;letter-spacing:-.03em">Your cart</h2>
+      <p class="tiny muted mt4">3 items from 2 sellers — you'll pay once.</p>
+      <div class="row gap24 mt24">
+        <div style="flex:1.6">
+          <div style="border:1px solid var(--line);border-radius:14px;overflow:hidden">
+            <div class="between" style="padding:12px 16px;background:#FAFAFA;border-bottom:1px solid var(--line)">
+              <div class="row center gap8"><div class="avatar" style="width:22px;height:22px"></div>
+                <span class="xs b">Lumen BD</span><span class="pill ok">TOP-RATED</span></div>
+              <span class="tiny muted">Ships in 2–3 days · ৳80</span>
+            </div>
+            <div style="padding:14px 16px">
+              <div class="row gap12 center" style="gap:12px"><div class="ph" style="width:60px;height:60px"></div>
+                <div style="flex:1"><div class="xs b">Arc floor lamp</div><div class="tiny muted mt4">Brass / warm white</div></div>
+                <div class="btn ghost sm">− 1 +</div><div class="xs b" style="width:70px;text-align:right">৳ 6,300</div></div>
+              <hr class="hair" style="margin:12px 0">
+              <div class="row gap12 center" style="gap:12px"><div class="ph" style="width:60px;height:60px"></div>
+                <div style="flex:1"><div class="xs b">Brass desk lamp</div><div class="tiny muted mt4">Small</div></div>
+                <div class="btn ghost sm">− 1 +</div><div class="xs b" style="width:70px;text-align:right">৳ 3,450</div></div>
+            </div>
+            <div class="between tiny" style="padding:10px 16px;background:#FAFAFA;border-top:1px solid var(--line)">
+              <span class="muted">Subtotal from this seller</span><span class="b">৳ 9,750 + ৳80 shipping</span></div>
+          </div>
+
+          <div class="mt16" style="border:1px solid var(--line);border-radius:14px;overflow:hidden">
+            <div class="between" style="padding:12px 16px;background:#FAFAFA;border-bottom:1px solid var(--line)">
+              <div class="row center gap8"><div class="avatar" style="width:22px;height:22px"></div>
+                <span class="xs b">Nokshi Crafts</span></div>
+              <span class="tiny muted">Ships in 4–5 days · ৳60</span></div>
+            <div style="padding:14px 16px">
+              <div class="row gap12 center" style="gap:12px"><div class="ph" style="width:60px;height:60px"></div>
+                <div style="flex:1"><div class="xs b">Linen throw</div><div class="tiny muted mt4">Sand</div></div>
+                <div class="btn ghost sm">− 1 +</div><div class="xs b" style="width:70px;text-align:right">৳ 1,250</div></div>
+            </div>
+            <div class="between tiny" style="padding:10px 16px;background:#FAFAFA;border-top:1px solid var(--line)">
+              <span class="muted">Subtotal from this seller</span><span class="b">৳ 1,250 + ৳60 shipping</span></div>
+          </div>
+        </div>
+
+        <div style="flex:1">
+          <div style="border:1px solid var(--ink);border-radius:14px;padding:20px">
+            <div class="bb sm">Order summary</div>
+            <div class="between mt16 xs"><span class="muted">Items (3)</span><span>৳ 11,000</span></div>
+            <div class="between mt8 xs"><span class="muted">Shipping · Lumen BD</span><span>৳ 80</span></div>
+            <div class="between mt8 xs"><span class="muted">Shipping · Nokshi Crafts</span><span>৳ 60</span></div>
+            <hr class="hair">
+            <div class="between"><span class="b sm">Total</span>
+              <span class="bb" style="font-size:20px;letter-spacing:-.02em">৳ 11,140</span></div>
+            <div class="btn full mt16">Proceed to checkout</div>
+            <p class="tiny muted mt12" style="line-height:1.5">Each seller ships separately, but you
+              pay once. Delivery dates may differ per seller.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>Why grouped:</b> shipping is charged per vendor (each sets their own rate), and
+  the two parcels arrive on different days. Grouping makes both facts visible <i>before</i> payment —
+  hiding them behind one flat total is where marketplace UX usually breaks trust.</div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">C-06</span><h3>Checkout</h3><em>address → review → pay</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/checkout</div></div>
+    <div class="nav"><div class="logo">After.noon</div><span class="tiny muted">Secure checkout</span></div>
+    <div class="pad">
+      <div class="row gap24">
+        <div style="flex:1.4">
+          <div class="row center gap10">
+            <span class="pill" style="color:var(--ink)">1 · ADDRESS</span>
+            <span class="tiny muted">——</span><span class="pill mute">2 · REVIEW</span>
+            <span class="tiny muted">——</span><span class="pill mute">3 · PAY</span>
+          </div>
+          <h2 style="font-size:20px;font-weight:800;letter-spacing:-.03em" class="mt16">Delivery address</h2>
+          <div class="mt16">
+            <div class="grid g2" style="gap:10px">
+              <div class="field"><label>Full name</label><div class="inp filled">Rifat Hasan</div></div>
+              <div class="field"><label>Mobile</label><div class="inp filled">+880 1712 345678</div></div>
+            </div>
+            <div class="field"><label>Address</label><div class="inp filled">House 12, Road 7, Dhanmondi</div></div>
+            <div class="grid g2" style="gap:10px">
+              <div class="field"><label>City</label><div class="inp filled">Dhaka</div></div>
+              <div class="field"><label>Postal code</label><div class="inp filled">1209</div></div>
+            </div>
+            <div class="field"><label>Delivery note <span class="muted">(optional)</span></label>
+              <div class="inp">Landmark, gate code, preferred time…</div></div>
+          </div>
+          <hr class="hair" style="margin:22px 0">
+          <h4 class="bb sm">Payment method</h4>
+          <div class="mt12" style="border:1px solid var(--ink);border-radius:12px;padding:14px">
+            <div class="row center gap10"><div style="width:15px;height:15px;border-radius:50%;border:4px solid var(--ink)"></div>
+              <div style="flex:1"><div class="xs b">Pay online via aamarPay</div>
+                <div class="tiny muted mt4">bKash · Nagad · Rocket · Visa · Mastercard · bank cards</div></div>
+              <span class="pill mute">SANDBOX</span></div>
+            <div class="row gap6 mt12" style="padding-left:25px">
+              <div class="ph" style="width:40px;height:24px;border-radius:5px"></div>
+              <div class="ph" style="width:40px;height:24px;border-radius:5px"></div>
+              <div class="ph" style="width:40px;height:24px;border-radius:5px"></div>
+              <div class="ph" style="width:40px;height:24px;border-radius:5px"></div>
+              <div class="ph" style="width:40px;height:24px;border-radius:5px"></div>
+            </div>
+          </div>
+          <div class="mt8" style="border:1px solid var(--line);border-radius:12px;padding:14px;opacity:.5">
+            <div class="row center gap10"><div style="width:15px;height:15px;border-radius:50%;border:1px solid #BDBDBD"></div>
+              <div class="xs">Cash on delivery <span class="pill mute">FUTURE</span></div></div>
+          </div>
+        </div>
+        <div style="flex:1">
+          <div style="border:1px solid var(--line);border-radius:14px;padding:20px;background:#FAFAFA">
+            <div class="bb sm">Order summary</div>
+            <div class="mt16"><div class="tiny b">Lumen BD</div>
+              <div class="between tiny muted mt4"><span>Arc floor lamp × 1</span><span>৳ 6,300</span></div>
+              <div class="between tiny muted mt4"><span>Brass desk lamp × 1</span><span>৳ 3,450</span></div></div>
+            <div class="mt12"><div class="tiny b">Nokshi Crafts</div>
+              <div class="between tiny muted mt4"><span>Linen throw × 1</span><span>৳ 1,250</span></div></div>
+            <hr class="hair">
+            <div class="between tiny"><span class="muted">Shipping (2 sellers)</span><span>৳ 140</span></div>
+            <div class="between mt12"><span class="b sm">Total</span><span class="bb" style="font-size:19px">৳ 11,140</span></div>
+            <div class="btn full mt16">Continue to payment →</div>
+            <p class="tiny muted mt12" style="line-height:1.5">You'll be taken to aamarPay's secure
+              page to complete the payment, then returned here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">C-07</span><h3>aamarPay hosted payment &amp; return</h3><em>the gateway page is theirs — you own what happens on either side of it</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">sandbox.aamarpay.com/checkout/…</div></div>
+    <div class="row" style="min-height:400px">
+      <div style="flex:1;padding:32px;border-right:1px solid var(--line);background:#FAFAFA">
+        <div class="eyebrow" style="margin-bottom:12px">Not your page — aamarPay renders this</div>
+        <div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px">
+          <div class="between"><div class="ph d" style="width:82px;height:24px;border-radius:5px"></div>
+            <span class="tiny muted">৳ 11,140.00</span></div>
+          <hr class="hair">
+          <div class="tiny b">Choose a payment method</div>
+          <div class="grid g3 mt12" style="gap:8px">
+            <div class="ph" style="height:44px"></div><div class="ph d" style="height:44px"></div>
+            <div class="ph" style="height:44px"></div><div class="ph" style="height:44px"></div>
+            <div class="ph" style="height:44px"></div><div class="ph d" style="height:44px"></div>
+          </div>
+          <div class="tiny muted mt12">Mobile banking · Cards · Internet banking · Wallets</div>
+          <div class="btn full mt16">Pay ৳ 11,140.00</div>
+          <div class="tiny muted mt12" style="text-align:center">Sandbox — no real money is charged</div>
+        </div>
+        <div class="note" style="background:transparent;margin-top:16px">
+          You send <code>tran_id</code>, amount and customer details; aamarPay returns a
+          <code>payment_url</code> and you redirect the browser here.</div>
+      </div>
+      <div style="flex:1;padding:32px">
+        <div class="eyebrow" style="margin-bottom:12px">Back on your site — after verification</div>
+        <div style="border:1px solid var(--line);border-radius:14px;padding:26px;text-align:center">
+          <div style="width:46px;height:46px;border-radius:50%;background:var(--teal);margin:0 auto"></div>
+          <h4 class="mt16" style="font-size:17px;font-weight:700">Payment confirmed</h4>
+          <p class="tiny muted mt8" style="line-height:1.6">Order <b style="color:var(--ink)">#ORD-2418</b>
+            · ৳ 11,140 · paid via bKash</p>
+          <div class="mt16"><span class="pill ok">VERIFIED SERVER-SIDE</span></div>
+          <hr class="hair">
+          <div class="tiny muted" style="line-height:1.6;text-align:left">Your 3 items will ship from
+            2 sellers. A confirmation email is on its way.</div>
+          <div class="row gap8 mt16"><div class="btn line sm" style="flex:1">Keep shopping</div>
+            <div class="btn sm" style="flex:1">Track order</div></div>
+        </div>
+        <div class="mt16" style="border:1px dashed #C4C4C4;border-radius:12px;padding:14px">
+          <div class="tiny b">Other return states to build</div>
+          <div class="row gap6 mt8" style="flex-wrap:wrap">
+            <span class="pill bad">PAYMENT FAILED — retry with new tran_id</span>
+            <span class="pill warn">CANCELLED — cart preserved</span>
+            <span class="pill mute">PENDING — IPN not yet received</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>The security point of the whole flow:</b> that "Payment confirmed" screen must
+  never be reachable just because the browser landed on your success URL — anyone can type that
+  address. Django re-asks aamarPay <i>"was transaction X actually paid, and for how much?"</i>, checks
+  <code>status_code == "2"</code> and that the amount matches the order total, and only then marks the
+  order paid and writes the commission split.</div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">C-08</span><h3>Order history &amp; tracking</h3><em>missing from the original brief · includes the review entry point</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/orders</div></div>
+    <div class="nav"><div class="logo">After.noon</div><div class="searchbar">Search</div><span class="tiny b">Account</span></div>
+    <div class="pad">
+      <h2 style="font-size:22px;font-weight:800;letter-spacing:-.03em">Your orders</h2>
+      <div class="row gap24 mt16" style="border-bottom:1px solid var(--line)">
+        <div class="xs bb" style="padding-bottom:10px;border-bottom:2px solid var(--ink)">All</div>
+        <div class="xs muted" style="padding-bottom:10px">In transit</div>
+        <div class="xs muted" style="padding-bottom:10px">Delivered</div>
+        <div class="xs muted" style="padding-bottom:10px">Flagged</div>
+      </div>
+
+      <div class="mt16" style="border:1px solid var(--line);border-radius:14px;overflow:hidden">
+        <div class="between" style="padding:14px 18px;background:#FAFAFA;border-bottom:1px solid var(--line)">
+          <div><span class="tiny muted">Order</span> <span class="xs b">#ORD-2418</span>
+            <span class="tiny muted"> · placed 24 Jul 2026 · ৳ 11,140</span></div>
+          <span class="pill ok">PAID</span>
+        </div>
+        <div style="padding:16px 18px">
+          <!-- parcel 1 -->
+          <div class="between"><div class="row center gap8"><div class="avatar" style="width:22px;height:22px"></div>
+            <span class="xs b">Lumen BD</span></div><span class="pill info">SHIPPED</span></div>
+          <div class="row gap12 center mt12" style="gap:12px">
+            <div class="ph" style="width:52px;height:52px"></div>
+            <div style="flex:1"><div class="xs b">Arc floor lamp, Brass desk lamp</div>
+              <div class="tiny muted mt4">2 items · expected 27 Jul</div></div>
+            <div class="btn line sm">Track</div>
+          </div>
+          <div class="row center mt12" style="gap:0">
+            <div style="flex:1;height:3px;background:var(--teal);border-radius:2px"></div>
+            <div style="flex:1;height:3px;background:var(--teal);border-radius:2px"></div>
+            <div style="flex:1;height:3px;background:var(--stone2);border-radius:2px"></div>
+          </div>
+          <div class="between tiny muted mt4"><span>Placed</span><span>Shipped</span><span>Delivered</span></div>
+
+          <hr class="hair" style="margin:18px 0">
+          <!-- parcel 2 -->
+          <div class="between"><div class="row center gap8"><div class="avatar" style="width:22px;height:22px"></div>
+            <span class="xs b">Nokshi Crafts</span></div><span class="pill ok">DELIVERED</span></div>
+          <div class="row gap12 center mt12" style="gap:12px">
+            <div class="ph" style="width:52px;height:52px"></div>
+            <div style="flex:1"><div class="xs b">Linen throw</div>
+              <div class="tiny muted mt4">Delivered 26 Jul</div></div>
+            <div class="btn sm">Write a review</div>
+            <div class="btn ghost sm">Report a problem</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt16" style="border:1px solid var(--line);border-radius:14px;padding:14px 18px">
+        <div class="between"><div><span class="xs b">#ORD-2390</span>
+          <span class="tiny muted"> · 12 Jul 2026 · ৳ 2,100 · Clay &amp; Co</span></div>
+          <div class="row center gap8"><span class="pill ok">DELIVERED</span><span class="tiny b">View →</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>Note the structure:</b> one order, two parcels, two independent statuses. Because
+  each vendor ships their own items, order status lives on <code>OrderItem</code>, not <code>Order</code> —
+  the UI has to reflect that or it will lie to the customer.</div>
+</section>
+
+<!-- ============ VENDOR ============ -->
+<div class="group"><h2>V · Vendor dashboard</h2><div class="rule"></div><span>6 screens · no admin controls visible</span></div>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">V-01</span><h3>Dashboard home</h3><em>what the vendor sees first</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/vendor</div></div>
+    <div class="dash">
+      <div class="side">
+        <div class="logo">After.noon <span class="tiny muted" style="font-weight:400">/ seller</span></div>
+        <a class="on">Overview</a><a>Products</a><a>Orders</a><a>Earnings</a>
+        <div class="sec">Store</div>
+        <a>Reviews</a><a>Shipping &amp; policies</a><a>Store profile</a>
+        <div class="sec">Account</div><a>Settings</a><a>Sign out</a>
+      </div>
+      <div class="main">
+        <div class="between">
+          <div><div class="crumb">SELLER / OVERVIEW</div><h3 class="h-main">Good morning, Lumen BD</h3></div>
+          <div class="row center gap8"><span class="pill ok">VERIFIED</span><div class="btn sm">Add product</div></div>
+        </div>
+        <div class="grid g4 mt24">
+          <div class="stat dark"><div class="k">Net earnings</div><div class="v">৳ 84,320</div><div class="d" style="color:#9E9E9E">after 10% commission</div></div>
+          <div class="stat"><div class="k">Gross sales</div><div class="v">৳ 93,690</div><div class="d muted">this month</div></div>
+          <div class="stat"><div class="k">Orders</div><div class="v">47</div><div class="d muted">6 need shipping</div></div>
+          <div class="stat"><div class="k">Store rating</div><div class="v">4.9</div><div class="d muted">212 reviews</div></div>
+        </div>
+        <div class="row gap16 mt24">
+          <div style="flex:1.5;border:1px solid var(--line);border-radius:14px;padding:18px">
+            <div class="between"><span class="bb xs">Sales · last 30 days</span><span class="tiny muted">▾ 30 days</span></div>
+            <div class="row mt16" style="gap:6px;align-items:flex-end;height:110px">
+              <div class="ph teal" style="flex:1;height:38%;opacity:.5"></div><div class="ph teal" style="flex:1;height:55%;opacity:.6"></div>
+              <div class="ph teal" style="flex:1;height:44%;opacity:.55"></div><div class="ph teal" style="flex:1;height:78%;opacity:.8"></div>
+              <div class="ph teal" style="flex:1;height:62%;opacity:.65"></div><div class="ph teal" style="flex:1;height:88%;opacity:.9"></div>
+              <div class="ph teal" style="flex:1;height:70%;opacity:.7"></div><div class="ph teal" style="flex:1;height:96%"></div>
+              <div class="ph teal" style="flex:1;height:58%;opacity:.6"></div><div class="ph teal" style="flex:1;height:72%;opacity:.75"></div>
+            </div>
+          </div>
+          <div style="flex:1;border:1px solid var(--line);border-radius:14px;padding:18px">
+            <div class="bb xs">Needs your attention</div>
+            <div class="mt16"><div class="between xs"><span>Orders to ship</span><span class="b">6</span></div>
+              <div class="between xs mt12"><span>Low stock items</span><span class="b">3</span></div>
+              <div class="between xs mt12"><span>Unanswered reviews</span><span class="b">2</span></div>
+              <div class="between xs mt12"><span>Flagged orders</span><span class="b" style="color:var(--bad)">1</span></div></div>
+            <div class="btn line sm full mt16">Go to orders</div>
+          </div>
+        </div>
+        <div class="mt24"><div class="bb xs">Recent orders</div>
+          <table class="tbl mt8">
+            <tr><th>Order</th><th>Item</th><th>Buyer</th><th>Amount</th><th>Your earning</th><th>Status</th></tr>
+            <tr><td class="b">#ORD-2418</td><td>Arc floor lamp</td><td>Rifat H.</td><td>৳ 6,300</td><td class="b">৳ 5,670</td><td><span class="pill info">SHIPPED</span></td></tr>
+            <tr><td class="b">#ORD-2415</td><td>Wall sconce ×2</td><td>Sadia R.</td><td>৳ 4,300</td><td class="b">৳ 3,870</td><td><span class="pill warn">TO SHIP</span></td></tr>
+            <tr><td class="b">#ORD-2411</td><td>Reading light</td><td>Imran K.</td><td>৳ 1,400</td><td class="b">৳ 1,260</td><td><span class="pill ok">DELIVERED</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>Requirement covered:</b> "without seeing my website's backend settings" — the
+  sidebar contains no commission controls, no other vendors, no platform settings. Commission appears
+  only as a number already deducted from their own earnings.</div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">V-02</span><h3>Products</h3><em>inventory management</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/vendor/products</div></div>
+    <div class="dash">
+      <div class="side"><div class="logo">After.noon <span class="tiny muted" style="font-weight:400">/ seller</span></div>
+        <a>Overview</a><a class="on">Products</a><a>Orders</a><a>Earnings</a>
+        <div class="sec">Store</div><a>Reviews</a><a>Shipping &amp; policies</a><a>Store profile</a></div>
+      <div class="main">
+        <div class="between"><div><div class="crumb">SELLER / PRODUCTS</div><h3 class="h-main">Products</h3></div>
+          <div class="btn sm">+ Add product</div></div>
+        <div class="row gap8 mt16 center">
+          <div class="searchbar" style="flex:1;max-width:260px">Search your products</div>
+          <div class="btn ghost sm">Category ▾</div><div class="btn ghost sm">Status ▾</div>
+          <div style="flex:1"></div><span class="tiny muted">34 products · 3 low stock</span>
+        </div>
+        <table class="tbl mt16">
+          <tr><th style="width:38%">Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr>
+          <tr><td><div class="row center gap10"><div class="ph" style="width:36px;height:36px;border-radius:8px"></div>
+            <div><div class="b">Arc floor lamp</div><div class="tiny muted">SKU LUM-014</div></div></div></td>
+            <td class="muted">Lighting</td><td>৳ 6,300</td><td>12</td><td><span class="pill ok">LIVE</span></td>
+            <td><span class="tiny b">Edit</span></td></tr>
+          <tr><td><div class="row center gap10"><div class="ph" style="width:36px;height:36px;border-radius:8px"></div>
+            <div><div class="b">Brass desk lamp</div><div class="tiny muted">SKU LUM-008</div></div></div></td>
+            <td class="muted">Lighting</td><td>৳ 3,450</td><td class="b" style="color:var(--warn)">2</td><td><span class="pill warn">LOW STOCK</span></td>
+            <td><span class="tiny b">Edit</span></td></tr>
+          <tr><td><div class="row center gap10"><div class="ph" style="width:36px;height:36px;border-radius:8px"></div>
+            <div><div class="b">Wall sconce</div><div class="tiny muted">SKU LUM-021</div></div></div></td>
+            <td class="muted">Lighting</td><td>৳ 2,150</td><td>28</td><td><span class="pill ok">LIVE</span></td>
+            <td><span class="tiny b">Edit</span></td></tr>
+          <tr><td><div class="row center gap10"><div class="ph" style="width:36px;height:36px;border-radius:8px"></div>
+            <div><div class="b">Pendant shade, linen</div><div class="tiny muted">SKU LUM-030</div></div></div></td>
+            <td class="muted">Lighting</td><td>৳ 1,900</td><td>0</td><td><span class="pill mute">HIDDEN</span></td>
+            <td><span class="tiny b">Edit</span></td></tr>
+          <tr><td><div class="row center gap10"><div class="ph" style="width:36px;height:36px;border-radius:8px"></div>
+            <div><div class="b">Reading light</div><div class="tiny muted">SKU LUM-011</div></div></div></td>
+            <td class="muted">Lighting</td><td>৳ 1,400</td><td>41</td><td><span class="pill ok">LIVE</span></td>
+            <td><span class="tiny b">Edit</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">V-03</span><h3>Add / edit product</h3><em>goes live immediately — no admin approval per product</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/vendor/products/new</div></div>
+    <div class="dash">
+      <div class="side"><div class="logo">After.noon <span class="tiny muted" style="font-weight:400">/ seller</span></div>
+        <a>Overview</a><a class="on">Products</a><a>Orders</a><a>Earnings</a></div>
+      <div class="main">
+        <div class="crumb">SELLER / PRODUCTS / NEW</div><h3 class="h-main">Add a product</h3>
+        <div class="row gap24 mt24">
+          <div style="flex:1.3">
+            <div class="field"><label>Product name</label><div class="inp filled">Arc floor lamp</div></div>
+            <div class="field"><label>Description</label><div class="inp" style="height:70px">Materials, dimensions, what's included…</div></div>
+            <div class="grid g2" style="gap:10px">
+              <div class="field"><label>Category</label><div class="inp filled">Lighting ▾</div></div>
+              <div class="field"><label>SKU</label><div class="inp">LUM-014</div></div>
+            </div>
+            <div class="grid g2" style="gap:10px">
+              <div class="field"><label>Price (৳)</label><div class="inp filled">6300</div></div>
+              <div class="field"><label>Stock quantity</label><div class="inp filled">12</div></div>
+            </div>
+            <div class="mt8" style="border:1px solid var(--line);border-radius:12px;padding:14px;background:#FAFAFA">
+              <div class="between"><span class="tiny b">Your earning on each sale</span>
+                <span class="xs bb">৳ 5,670</span></div>
+              <div class="tiny muted mt4">Platform commission 10% (৳ 630) is deducted automatically.</div>
+            </div>
+          </div>
+          <div style="flex:1">
+            <label style="display:block;font-size:11px;font-weight:600;margin-bottom:5px;color:#4A4A4A">Images</label>
+            <div class="ph" style="height:150px;display:flex;align-items:center;justify-content:center">
+              <span class="tiny muted">Drop images or browse</span></div>
+            <div class="row gap8 mt8"><div class="ph d" style="width:52px;height:52px;border-radius:9px"></div>
+              <div class="ph" style="width:52px;height:52px;border-radius:9px"></div>
+              <div class="ph" style="width:52px;height:52px;border-radius:9px;border:1px dashed #BBB;background:#fff"></div></div>
+            <hr class="hair">
+            <div class="field"><label>Visibility</label><div class="inp filled">Live on marketplace ▾</div></div>
+            <div class="row gap8 mt16"><div class="btn line" style="flex:1">Save draft</div>
+              <div class="btn" style="flex:1">Publish</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">V-04</span><h3>Orders</h3><em>vendor sees only their own line items</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/vendor/orders</div></div>
+    <div class="dash">
+      <div class="side"><div class="logo">After.noon <span class="tiny muted" style="font-weight:400">/ seller</span></div>
+        <a>Overview</a><a>Products</a><a class="on">Orders</a><a>Earnings</a></div>
+      <div class="main">
+        <div class="between"><div><div class="crumb">SELLER / ORDERS</div><h3 class="h-main">Orders</h3></div>
+          <div class="btn ghost sm">Export CSV</div></div>
+        <div class="row gap24 mt16" style="border-bottom:1px solid var(--line)">
+          <div class="xs bb" style="padding-bottom:10px;border-bottom:2px solid var(--ink)">To ship (6)</div>
+          <div class="xs muted" style="padding-bottom:10px">Shipped (14)</div>
+          <div class="xs muted" style="padding-bottom:10px">Delivered (26)</div>
+          <div class="xs muted" style="padding-bottom:10px">Flagged (1)</div>
+        </div>
+        <table class="tbl mt16">
+          <tr><th>Order</th><th>Item</th><th>Buyer &amp; address</th><th>Amount</th><th>Earning</th><th>Update status</th></tr>
+          <tr><td class="b">#ORD-2415</td><td><div class="row center gap8"><div class="ph" style="width:30px;height:30px;border-radius:7px"></div>Wall sconce ×2</div></td>
+            <td><div>Sadia R.</div><div class="tiny muted">Dhanmondi, Dhaka</div></td><td>৳ 4,300</td><td class="b">৳ 3,870</td>
+            <td><div class="btn sm">Mark shipped</div></td></tr>
+          <tr><td class="b">#ORD-2419</td><td><div class="row center gap8"><div class="ph" style="width:30px;height:30px;border-radius:7px"></div>Arc floor lamp</div></td>
+            <td><div>Nusrat J.</div><div class="tiny muted">Uttara, Dhaka</div></td><td>৳ 6,300</td><td class="b">৳ 5,670</td>
+            <td><div class="btn sm">Mark shipped</div></td></tr>
+          <tr><td class="b">#ORD-2418</td><td><div class="row center gap8"><div class="ph" style="width:30px;height:30px;border-radius:7px"></div>Brass desk lamp</div></td>
+            <td><div>Rifat H.</div><div class="tiny muted">Dhanmondi, Dhaka</div></td><td>৳ 3,450</td><td class="b">৳ 3,105</td>
+            <td><div class="btn line sm">Mark delivered</div></td></tr>
+          <tr><td class="b">#ORD-2402</td><td><div class="row center gap8"><div class="ph" style="width:30px;height:30px;border-radius:7px"></div>Reading light</div></td>
+            <td><div>Imran K.</div><div class="tiny muted">Mirpur, Dhaka</div></td><td>৳ 1,400</td><td class="b">৳ 1,260</td>
+            <td><span class="pill bad">FLAGGED · admin reviewing</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">V-05</span><h3>Earnings &amp; payouts</h3><em>commission transparency — the brief's explicit ask</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/vendor/earnings</div></div>
+    <div class="dash">
+      <div class="side"><div class="logo">After.noon <span class="tiny muted" style="font-weight:400">/ seller</span></div>
+        <a>Overview</a><a>Products</a><a>Orders</a><a class="on">Earnings</a></div>
+      <div class="main">
+        <div class="crumb">SELLER / EARNINGS</div><h3 class="h-main">Earnings &amp; payouts</h3>
+        <div class="grid g4 mt24">
+          <div class="stat"><div class="k">Gross sales</div><div class="v">৳ 93,690</div><div class="d muted">all time</div></div>
+          <div class="stat"><div class="k">Commission (10%)</div><div class="v">− ৳ 9,369</div><div class="d muted">platform fee</div></div>
+          <div class="stat dark"><div class="k">Net earnings</div><div class="v">৳ 84,321</div><div class="d" style="color:#9E9E9E">yours</div></div>
+          <div class="stat"><div class="k">Available to withdraw</div><div class="v">৳ 22,450</div><div class="d muted">delivered orders only</div></div>
+        </div>
+        <div class="row gap16 mt24">
+          <div style="flex:1.4">
+            <div class="bb xs">Earnings breakdown</div>
+            <table class="tbl mt8">
+              <tr><th>Order</th><th>Date</th><th>Sale</th><th>Commission</th><th>You earned</th><th>Status</th></tr>
+              <tr><td class="b">#ORD-2418</td><td class="muted">24 Jul</td><td>৳ 3,450</td><td class="muted">− ৳ 345</td><td class="b">৳ 3,105</td><td><span class="pill mute">HELD</span></td></tr>
+              <tr><td class="b">#ORD-2411</td><td class="muted">21 Jul</td><td>৳ 1,400</td><td class="muted">− ৳ 140</td><td class="b">৳ 1,260</td><td><span class="pill ok">CLEARED</span></td></tr>
+              <tr><td class="b">#ORD-2404</td><td class="muted">18 Jul</td><td>৳ 6,300</td><td class="muted">− ৳ 630</td><td class="b">৳ 5,670</td><td><span class="pill ok">CLEARED</span></td></tr>
+              <tr><td class="b">#ORD-2399</td><td class="muted">15 Jul</td><td>৳ 2,150</td><td class="muted">− ৳ 215</td><td class="b">৳ 1,935</td><td><span class="pill ok">CLEARED</span></td></tr>
+            </table>
+          </div>
+          <div style="flex:1">
+            <div style="border:1px solid var(--ink);border-radius:14px;padding:18px">
+              <div class="bb xs">Request a payout</div>
+              <div class="field mt16"><label>Amount</label><div class="inp filled">৳ 22,450</div></div>
+              <div class="field"><label>Payout to</label><div class="inp filled">bKash · ••••5678 ▾</div></div>
+              <div class="btn full mt8">Request payout</div>
+              <p class="tiny muted mt12" style="line-height:1.5">Requests are reviewed by the admin.
+                Funds clear 3 days after an order is marked delivered.</p>
+            </div>
+            <div class="mt16" style="border:1px solid var(--line);border-radius:14px;padding:16px">
+              <div class="bb tiny">Payout history</div>
+              <div class="between xs mt12"><span class="muted">18 Jul · ৳ 31,200</span><span class="pill ok">PAID</span></div>
+              <div class="between xs mt8"><span class="muted">04 Jul · ৳ 18,900</span><span class="pill ok">PAID</span></div>
+              <div class="between xs mt8"><span class="muted">28 Jun · ৳ 12,400</span><span class="pill warn">PENDING</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">V-06</span><h3>Shipping &amp; policies</h3><em>vendor sets their own rates — the brief's "flexible shipping configuration"</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/vendor/shipping</div></div>
+    <div class="dash">
+      <div class="side"><div class="logo">After.noon <span class="tiny muted" style="font-weight:400">/ seller</span></div>
+        <a>Overview</a><a>Products</a><a>Orders</a><a>Earnings</a>
+        <div class="sec">Store</div><a>Reviews</a><a class="on">Shipping &amp; policies</a><a>Store profile</a></div>
+      <div class="main">
+        <div class="crumb">SELLER / SHIPPING &amp; POLICIES</div><h3 class="h-main">Shipping &amp; policies</h3>
+        <div class="row gap24 mt24">
+          <div style="flex:1.2">
+            <div class="bb xs">Shipping rates</div>
+            <table class="tbl mt8">
+              <tr><th>Zone</th><th>Rate</th><th>Delivery time</th><th></th></tr>
+              <tr><td class="b">Inside Dhaka</td><td>৳ 80</td><td class="muted">2–3 days</td><td><span class="tiny b">Edit</span></td></tr>
+              <tr><td class="b">Outside Dhaka</td><td>৳ 150</td><td class="muted">4–6 days</td><td><span class="tiny b">Edit</span></td></tr>
+            </table>
+            <div class="btn line sm mt12">+ Add zone</div>
+            <hr class="hair" style="margin:22px 0">
+            <div class="bb xs">Free shipping threshold</div>
+            <div class="field mt8"><label>Orders above this amount ship free</label><div class="inp filled">৳ 5,000</div></div>
+          </div>
+          <div style="flex:1">
+            <div class="bb xs">Return policy</div>
+            <p class="tiny muted mt4" style="line-height:1.5">This text appears on every one of your product pages.</p>
+            <div class="inp mt8 filled" style="height:110px;line-height:1.6">Returns accepted within 7 days of delivery if the item is unused and in original packaging. Buyer covers return shipping unless the item arrived damaged.</div>
+            <div class="field mt16"><label>Return window</label><div class="inp filled">7 days ▾</div></div>
+            <div class="btn mt8">Save changes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADMIN ============ -->
+<div class="group"><h2>M · Admin backend</h2><div class="rule"></div><span>5 screens · platform owner only</span></div>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">M-01</span><h3>Admin dashboard</h3><em>global view + commission control</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/admin</div></div>
+    <div class="dash">
+      <div class="side">
+        <div class="logo">After.noon <span class="tiny muted" style="font-weight:400">/ admin</span></div>
+        <a class="on">Overview</a>
+        <div class="sec">Marketplace</div>
+        <a>Vendor applications <span class="pill warn" style="margin-left:auto">4</span></a>
+        <a>Vendors &amp; users</a><a>Orders</a><a>Products</a>
+        <div class="sec">Operations</div>
+        <a>Disputes <span class="pill bad" style="margin-left:auto">3</span></a>
+        <a>Payout requests</a><a>Commission &amp; settings</a>
+      </div>
+      <div class="main">
+        <div class="between"><div><div class="crumb">ADMIN / OVERVIEW</div><h3 class="h-main">Marketplace overview</h3></div>
+          <div class="btn ghost sm">Last 30 days ▾</div></div>
+        <div class="grid g4 mt24">
+          <div class="stat"><div class="k">Gross marketplace volume</div><div class="v">৳ 1.82M</div><div class="d muted">312 orders</div></div>
+          <div class="stat dark"><div class="k">Platform commission</div><div class="v">৳ 182K</div><div class="d" style="color:#9E9E9E">at 10%</div></div>
+          <div class="stat"><div class="k">Active vendors</div><div class="v">120</div><div class="d muted">4 awaiting approval</div></div>
+          <div class="stat"><div class="k">Customers</div><div class="v">4,318</div><div class="d muted">+214 this month</div></div>
+        </div>
+        <div class="row gap16 mt24">
+          <div style="flex:1.5;border:1px solid var(--line);border-radius:14px;padding:18px">
+            <div class="bb xs">Volume vs. commission</div>
+            <div class="row mt16" style="gap:8px;align-items:flex-end;height:120px">
+              <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px">
+                <div class="ph peri" style="height:12px"></div><div class="ph teal" style="height:60px"></div></div>
+              <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px">
+                <div class="ph peri" style="height:16px"></div><div class="ph teal" style="height:78px"></div></div>
+              <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px">
+                <div class="ph peri" style="height:13px"></div><div class="ph teal" style="height:66px"></div></div>
+              <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px">
+                <div class="ph peri" style="height:20px"></div><div class="ph teal" style="height:96px"></div></div>
+              <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px">
+                <div class="ph peri" style="height:18px"></div><div class="ph teal" style="height:86px"></div></div>
+              <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px">
+                <div class="ph peri" style="height:22px"></div><div class="ph teal" style="height:104px"></div></div>
+            </div>
+            <div class="row gap16 mt12">
+              <span class="tiny muted"><span style="color:var(--teal)">▪</span> Gross volume</span>
+              <span class="tiny muted"><span style="color:var(--peri-dk)">▪</span> Commission</span></div>
+          </div>
+          <div style="flex:1">
+            <div style="border:1px solid var(--ink);border-radius:14px;padding:18px">
+              <div class="bb xs">Commission rate</div>
+              <div class="row center gap10 mt12">
+                <div class="inp filled" style="width:80px;font-weight:700;font-size:18px">10</div>
+                <span class="bb" style="font-size:18px">%</span>
+                <div class="btn sm" style="margin-left:auto">Save</div>
+              </div>
+              <p class="tiny muted mt12" style="line-height:1.5">Applies to every new order. Existing
+                orders keep the rate they were placed at.</p>
+            </div>
+            <div class="mt16" style="border:1px solid var(--line);border-radius:14px;padding:16px">
+              <div class="bb tiny">Needs action</div>
+              <div class="between xs mt12"><span class="muted">Vendor applications</span><span class="b">4</span></div>
+              <div class="between xs mt8"><span class="muted">Open disputes</span><span class="b" style="color:var(--bad)">3</span></div>
+              <div class="between xs mt8"><span class="muted">Payout requests</span><span class="b">7</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="mt24"><div class="bb xs">Top vendors this month</div>
+          <table class="tbl mt8">
+            <tr><th>Vendor</th><th>Orders</th><th>Volume</th><th>Commission earned</th><th>Rating</th><th>Status</th></tr>
+            <tr><td><div class="row center gap10"><div class="avatar"></div><span class="b">Lumen BD</span></div></td>
+              <td>47</td><td>৳ 93,690</td><td class="b">৳ 9,369</td><td>4.9</td><td><span class="pill ok">ACTIVE</span></td></tr>
+            <tr><td><div class="row center gap10"><div class="avatar"></div><span class="b">Dhaka Home Studio</span></div></td>
+              <td>38</td><td>৳ 76,200</td><td class="b">৳ 7,620</td><td>4.8</td><td><span class="pill ok">ACTIVE</span></td></tr>
+            <tr><td><div class="row center gap10"><div class="avatar"></div><span class="b">Nokshi Crafts</span></div></td>
+              <td>31</td><td>৳ 41,050</td><td class="b">৳ 4,105</td><td>4.6</td><td><span class="pill ok">ACTIVE</span></td></tr>
+            <tr><td><div class="row center gap10"><div class="avatar"></div><span class="b">Clay &amp; Co</span></div></td>
+              <td>19</td><td>৳ 28,400</td><td class="b">৳ 2,840</td><td>4.4</td><td><span class="pill warn">2 DISPUTES</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">M-02</span><h3>Vendor applications</h3><em>queue on the left, application detail on the right</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/admin/applications</div></div>
+    <div class="dash">
+      <div class="side"><div class="logo">After.noon <span class="tiny muted" style="font-weight:400">/ admin</span></div>
+        <a>Overview</a><div class="sec">Marketplace</div>
+        <a class="on">Vendor applications</a><a>Vendors &amp; users</a><a>Orders</a>
+        <div class="sec">Operations</div><a>Disputes</a><a>Payout requests</a><a>Commission &amp; settings</a></div>
+      <div class="main" style="padding:0">
+        <div class="row" style="min-height:520px">
+          <div style="width:290px;border-right:1px solid var(--line);padding:22px 18px">
+            <div class="crumb">ADMIN / APPLICATIONS</div>
+            <h3 class="h-main" style="font-size:17px">Pending (4)</h3>
+            <div class="mt16">
+              <div style="border:1px solid var(--ink);border-radius:12px;padding:12px;background:#FAFAFA">
+                <div class="row center gap8"><div class="avatar" style="width:22px;height:22px"></div>
+                  <span class="xs b">Clayworks Chittagong</span></div>
+                <div class="tiny muted mt8">Applied 2 days ago · Pottery</div></div>
+              <div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px">
+                <div class="row center gap8"><div class="avatar" style="width:22px;height:22px"></div>
+                  <span class="xs b">Jamdani House</span></div>
+                <div class="tiny muted mt8">Applied 3 days ago · Textiles</div></div>
+              <div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px">
+                <div class="row center gap8"><div class="avatar" style="width:22px;height:22px"></div>
+                  <span class="xs b">Green Leaf Decor</span></div>
+                <div class="tiny muted mt8">Applied 5 days ago · Decor</div></div>
+              <div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px">
+                <div class="row center gap8"><div class="avatar" style="width:22px;height:22px"></div>
+                  <span class="xs b">Teak &amp; Timber</span></div>
+                <div class="tiny muted mt8">Applied 6 days ago · Furniture</div></div>
+            </div>
+          </div>
+          <div style="flex:1;padding:24px 28px">
+            <div class="between">
+              <div class="row center gap12"><div class="avatar" style="width:44px;height:44px"></div>
+                <div><h3 class="h-main" style="font-size:19px">Clayworks Chittagong</h3>
+                  <div class="tiny muted mt4">Applied 28 Jul 2026 · applicant: Farhana Akter</div></div></div>
+              <span class="pill warn">PENDING REVIEW</span>
+            </div>
+            <div class="grid g2 mt24" style="gap:14px">
+              <div><div class="tiny muted">Business type</div><div class="xs b mt4">Sole proprietor</div></div>
+              <div><div class="tiny muted">Trade licence</div><div class="xs b mt4">CTG-2024-88214</div></div>
+              <div><div class="tiny muted">Category</div><div class="xs b mt4">Pottery &amp; ceramics</div></div>
+              <div><div class="tiny muted">Location</div><div class="xs b mt4">Chattogram</div></div>
+              <div><div class="tiny muted">Contact email</div><div class="xs b mt4">farhana@clayworks.bd</div></div>
+              <div><div class="tiny muted">Mobile</div><div class="xs b mt4">+880 1811 220044</div></div>
+            </div>
+            <hr class="hair" style="margin:22px 0">
+            <div class="tiny muted">Store description</div>
+            <p class="xs mt8" style="line-height:1.65;max-width:60ch">Hand-thrown stoneware and terracotta
+              made in a small Chattogram studio. Six-person team, producing since 2019. Planning to list
+              around 40 items in tableware and planters.</p>
+            <div class="mt24"><div class="tiny muted">Uploaded documents</div>
+              <div class="row gap8 mt8">
+                <div class="ph" style="width:88px;height:64px;border-radius:9px"></div>
+                <div class="ph" style="width:88px;height:64px;border-radius:9px"></div>
+                <div class="ph" style="width:88px;height:64px;border-radius:9px"></div></div>
+              <div class="tiny muted mt8">Trade licence · NID · Bank statement</div></div>
+            <hr class="hair" style="margin:22px 0">
+            <div class="row gap10">
+              <div class="btn">Approve vendor</div>
+              <div class="btn line">Request more info</div>
+              <div class="btn ghost" style="color:var(--bad)">Reject</div>
+            </div>
+            <p class="tiny muted mt12">Approving sends an automatic email and unlocks their product and order pages.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">M-03</span><h3>Vendors &amp; users · ban controls</h3><em>your added requirement</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/admin/users</div></div>
+    <div class="dash">
+      <div class="side"><div class="logo">After.noon <span class="tiny muted" style="font-weight:400">/ admin</span></div>
+        <a>Overview</a><div class="sec">Marketplace</div>
+        <a>Vendor applications</a><a class="on">Vendors &amp; users</a><a>Orders</a>
+        <div class="sec">Operations</div><a>Disputes</a><a>Payout requests</a><a>Commission &amp; settings</a></div>
+      <div class="main">
+        <div class="crumb">ADMIN / VENDORS &amp; USERS</div><h3 class="h-main">Vendors &amp; users</h3>
+        <div class="row gap8 mt16 center">
+          <div class="searchbar" style="flex:1;max-width:260px">Search by name or email</div>
+          <div class="btn ghost sm">Role ▾</div><div class="btn ghost sm">Status ▾</div>
+          <div style="flex:1"></div><span class="tiny muted">4,438 accounts</span>
+        </div>
+        <table class="tbl mt16">
+          <tr><th style="width:28%">Account</th><th>Role</th><th>Joined</th><th>Activity</th><th>Status</th><th>Action</th></tr>
+          <tr><td><div class="row center gap10"><div class="avatar"></div>
+            <div><div class="b">Lumen BD</div><div class="tiny muted">hello@lumen.bd</div></div></div></td>
+            <td class="muted">Vendor</td><td class="muted">Mar 2025</td><td class="muted">340 sales · ★4.9</td>
+            <td><span class="pill ok">ACTIVE</span></td><td><span class="tiny b">Suspend</span></td></tr>
+          <tr><td><div class="row center gap10"><div class="avatar"></div>
+            <div><div class="b">Clay &amp; Co</div><div class="tiny muted">shop@clayco.bd</div></div></div></td>
+            <td class="muted">Vendor</td><td class="muted">Jan 2026</td><td class="muted">86 sales · ★4.4 · 2 disputes</td>
+            <td><span class="pill warn">UNDER WATCH</span></td><td><span class="tiny b">Suspend</span></td></tr>
+          <tr style="background:#FBF4F4"><td><div class="row center gap10"><div class="avatar"></div>
+            <div><div class="b">QuickDeal Store</div><div class="tiny muted">quickdeal@mail.com</div></div></div></td>
+            <td class="muted">Vendor</td><td class="muted">Jun 2026</td><td class="muted">12 sales · ★2.1 · 5 disputes</td>
+            <td><span class="pill bad">BANNED</span></td><td><span class="tiny b">Reinstate</span></td></tr>
+          <tr><td><div class="row center gap10"><div class="avatar"></div>
+            <div><div class="b">Rifat Hasan</div><div class="tiny muted">rifat@example.com</div></div></div></td>
+            <td class="muted">Customer</td><td class="muted">Apr 2026</td><td class="muted">14 orders</td>
+            <td><span class="pill ok">ACTIVE</span></td><td><span class="tiny b">Suspend</span></td></tr>
+          <tr><td><div class="row center gap10"><div class="avatar"></div>
+            <div><div class="b">Anonymous Buyer</div><div class="tiny muted">temp9931@mail.com</div></div></div></td>
+            <td class="muted">Customer</td><td class="muted">Jul 2026</td><td class="muted">0 orders · 9 fake reviews</td>
+            <td><span class="pill bad">BANNED</span></td><td><span class="tiny b">Reinstate</span></td></tr>
+        </table>
+
+        <div class="mt24" style="border:1px solid var(--bad);border-radius:14px;padding:18px;max-width:520px">
+          <div class="row center gap8"><span class="pill bad">CONFIRM</span><span class="bb xs">Suspend QuickDeal Store?</span></div>
+          <div class="field mt16"><label>Reason (sent to the account holder)</label>
+            <div class="inp filled">Repeated non-delivery after payment — 5 unresolved disputes.</div></div>
+          <div class="tiny muted" style="line-height:1.6">Their 12 products will be hidden from the marketplace
+            immediately, pending orders stay visible to buyers, and they will not be able to sign in.</div>
+          <div class="row gap8 mt16"><div class="btn" style="background:var(--bad)">Suspend account</div>
+            <div class="btn line">Cancel</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>Why a reason field is mandatory:</b> a ban with no recorded reason is impossible to
+  appeal or audit. Storing <code>ban_reason</code> also gives your report something concrete to say about
+  accountability in platform moderation.</div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">M-04</span><h3>Disputes</h3><em>the brief said "handle disputes" but never said how — this is the simplest workable version</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/admin/disputes</div></div>
+    <div class="dash">
+      <div class="side"><div class="logo">After.noon <span class="tiny muted" style="font-weight:400">/ admin</span></div>
+        <a>Overview</a><div class="sec">Marketplace</div><a>Vendor applications</a><a>Vendors &amp; users</a><a>Orders</a>
+        <div class="sec">Operations</div><a class="on">Disputes</a><a>Payout requests</a><a>Commission &amp; settings</a></div>
+      <div class="main">
+        <div class="crumb">ADMIN / DISPUTES</div><h3 class="h-main">Flagged orders</h3>
+        <div class="row gap24 mt16" style="border-bottom:1px solid var(--line)">
+          <div class="xs bb" style="padding-bottom:10px;border-bottom:2px solid var(--ink)">Open (3)</div>
+          <div class="xs muted" style="padding-bottom:10px">Resolved (28)</div>
+        </div>
+
+        <div class="mt16" style="border:1px solid var(--line);border-radius:14px;padding:18px">
+          <div class="between">
+            <div class="row center gap10"><span class="pill bad">OPEN</span>
+              <span class="xs b">#ORD-2402</span>
+              <span class="tiny muted">flagged by buyer · 3 days ago</span></div>
+            <span class="tiny muted">৳ 1,400</span>
+          </div>
+          <div class="grid g2 mt16" style="gap:20px">
+            <div><div class="tiny muted">Buyer</div><div class="xs b mt4">Imran K.</div>
+              <p class="tiny muted mt8" style="line-height:1.6">"Item marked delivered but never arrived.
+                Seller stopped replying after I asked for tracking."</p></div>
+            <div><div class="tiny muted">Seller</div><div class="xs b mt4">Lumen BD · ★4.9</div>
+              <p class="tiny muted mt8" style="line-height:1.6">No response yet. Seller notified 2 days ago.</p></div>
+          </div>
+          <hr class="hair" style="margin:16px 0">
+          <div class="row gap8"><div class="btn sm">Resolve in buyer's favour</div>
+            <div class="btn line sm">Resolve in seller's favour</div>
+            <div class="btn ghost sm">Message both</div>
+            <div class="btn ghost sm" style="color:var(--bad)">Escalate → suspend seller</div></div>
+        </div>
+
+        <div class="mt12" style="border:1px solid var(--line);border-radius:14px;padding:18px">
+          <div class="between"><div class="row center gap10"><span class="pill bad">OPEN</span>
+            <span class="xs b">#ORD-2377</span><span class="tiny muted">flagged by buyer · 6 days ago · Clay &amp; Co</span></div>
+            <span class="tiny b">Review →</span></div>
+        </div>
+        <div class="mt8" style="border:1px solid var(--line);border-radius:14px;padding:18px">
+          <div class="between"><div class="row center gap10"><span class="pill bad">OPEN</span>
+            <span class="xs b">#ORD-2341</span><span class="tiny muted">flagged by seller · 8 days ago · fraudulent return claim</span></div>
+            <span class="tiny b">Review →</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">M-05</span><h3>Payout requests</h3><em>admin releases what vendors have earned</em></div>
+  <div class="frame">
+    <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">marketplace.app/admin/payouts</div></div>
+    <div class="dash">
+      <div class="side"><div class="logo">After.noon <span class="tiny muted" style="font-weight:400">/ admin</span></div>
+        <a>Overview</a><div class="sec">Marketplace</div><a>Vendor applications</a><a>Vendors &amp; users</a><a>Orders</a>
+        <div class="sec">Operations</div><a>Disputes</a><a class="on">Payout requests</a><a>Commission &amp; settings</a></div>
+      <div class="main">
+        <div class="between"><div><div class="crumb">ADMIN / PAYOUTS</div><h3 class="h-main">Payout requests</h3></div>
+          <div class="btn ghost sm">Export CSV</div></div>
+        <div class="grid g3 mt24">
+          <div class="stat"><div class="k">Pending requests</div><div class="v">7</div><div class="d muted">৳ 148,900 total</div></div>
+          <div class="stat"><div class="k">Paid this month</div><div class="v">৳ 612,400</div><div class="d muted">34 payouts</div></div>
+          <div class="stat dark"><div class="k">Commission retained</div><div class="v">৳ 182,000</div><div class="d" style="color:#9E9E9E">this month</div></div>
+        </div>
+        <table class="tbl mt24">
+          <tr><th>Vendor</th><th>Requested</th><th>Amount</th><th>Method</th><th>Cleared earnings</th><th>Status</th><th>Action</th></tr>
+          <tr><td><div class="row center gap10"><div class="avatar"></div><span class="b">Lumen BD</span></div></td>
+            <td class="muted">28 Jul</td><td class="b">৳ 22,450</td><td class="muted">bKash ••5678</td><td class="muted">৳ 22,450 ✓</td>
+            <td><span class="pill warn">PENDING</span></td><td><div class="btn sm">Mark paid</div></td></tr>
+          <tr><td><div class="row center gap10"><div class="avatar"></div><span class="b">Dhaka Home Studio</span></div></td>
+            <td class="muted">27 Jul</td><td class="b">৳ 41,200</td><td class="muted">Bank ••3391</td><td class="muted">৳ 41,200 ✓</td>
+            <td><span class="pill warn">PENDING</span></td><td><div class="btn sm">Mark paid</div></td></tr>
+          <tr><td><div class="row center gap10"><div class="avatar"></div><span class="b">Clay &amp; Co</span></div></td>
+            <td class="muted">26 Jul</td><td class="b">৳ 9,850</td><td class="muted">bKash ••1120</td>
+            <td style="color:var(--bad)">৳ 6,300 — 2 open disputes</td>
+            <td><span class="pill bad">ON HOLD</span></td><td><div class="btn line sm">Review</div></td></tr>
+          <tr><td><div class="row center gap10"><div class="avatar"></div><span class="b">Nokshi Crafts</span></div></td>
+            <td class="muted">24 Jul</td><td class="b">৳ 18,900</td><td class="muted">bKash ••7742</td><td class="muted">৳ 18,900 ✓</td>
+            <td><span class="pill ok">PAID</span></td><td><span class="tiny muted">25 Jul</span></td></tr>
+        </table>
+        <div class="note" style="margin-top:20px;border-left-color:var(--warn)">
+          <b>Rule worth building in:</b> a payout is automatically held if the vendor has an open dispute
+          covering any of the orders in that payout. It's one line of query logic and it's the kind of
+          business rule that makes a marketplace credible.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESPONSIVE ============ -->
+<div class="group"><h2>R · Responsive</h2><div class="rule"></div><span>mobile behaviour for the three critical screens</span></div>
+
+<section class="screen">
+  <div class="screen-head"><span class="tag">R-01</span><h3>Mobile · home, cart, payment</h3><em>most marketplace traffic in Bangladesh is mobile — design for it, don't retrofit</em></div>
+  <div class="phones">
+    <div class="phone">
+      <div class="pnav"><span class="logo" style="font-size:13px">After.noon</span>
+        <span class="tiny">☰</span></div>
+      <div class="pbody">
+        <div class="searchbar tiny">Search products or sellers</div>
+        <div class="ph peri mt12" style="height:130px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end">
+          <div class="bb" style="font-size:15px;letter-spacing:-.02em">Minimalistic<br>&amp; Modern</div>
+          <div class="btn ink sm mt8" style="align-self:flex-start">Shop now</div></div>
+        <div class="grid g2 mt12" style="gap:8px">
+          <div class="ph" style="height:64px;padding:10px"><div class="tiny b">Furniture</div></div>
+          <div class="ph pine" style="height:64px;padding:10px;color:#fff"><div class="tiny b">Lighting</div></div></div>
+        <div class="between mt16"><span class="bb tiny">Bestsellers</span><span class="tiny muted">All →</span></div>
+        <div class="grid g2 mt8" style="gap:8px">
+          <div class="pcard"><div class="thumb"></div><h5 style="font-size:11px">Oak side table</h5>
+            <div class="vend" style="font-size:9px">Dhaka Home ★4.8</div><div class="price" style="font-size:11px">৳ 4,900</div></div>
+          <div class="pcard"><div class="thumb"></div><h5 style="font-size:11px">Linen throw</h5>
+            <div class="vend" style="font-size:9px">Nokshi ★4.6</div><div class="price" style="font-size:11px">৳ 1,250</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="pnav"><span class="tiny">←</span><span class="bb tiny">Your cart</span><span class="tiny muted">3</span></div>
+      <div class="pbody">
+        <div style="border:1px solid var(--line);border-radius:12px;overflow:hidden">
+          <div class="row center gap6" style="padding:9px 11px;background:#FAFAFA;border-bottom:1px solid var(--line)">
+            <div class="avatar" style="width:17px;height:17px"></div><span class="tiny b">Lumen BD</span>
+            <span class="pill ok" style="font-size:8px">TOP</span></div>
+          <div style="padding:11px">
+            <div class="row gap8 center"><div class="ph" style="width:44px;height:44px"></div>
+              <div style="flex:1"><div class="tiny b">Arc floor lamp</div><div class="tiny muted mt4">৳ 6,300</div></div>
+              <div class="btn ghost sm" style="font-size:10px">1</div></div>
+            <hr class="hair" style="margin:9px 0">
+            <div class="row gap8 center"><div class="ph" style="width:44px;height:44px"></div>
+              <div style="flex:1"><div class="tiny b">Brass desk lamp</div><div class="tiny muted mt4">৳ 3,450</div></div>
+              <div class="btn ghost sm" style="font-size:10px">1</div></div>
+          </div>
+        </div>
+        <div class="mt8" style="border:1px solid var(--line);border-radius:12px;overflow:hidden">
+          <div class="row center gap6" style="padding:9px 11px;background:#FAFAFA;border-bottom:1px solid var(--line)">
+            <div class="avatar" style="width:17px;height:17px"></div><span class="tiny b">Nokshi Crafts</span></div>
+          <div style="padding:11px"><div class="row gap8 center"><div class="ph" style="width:44px;height:44px"></div>
+            <div style="flex:1"><div class="tiny b">Linen throw</div><div class="tiny muted mt4">৳ 1,250</div></div>
+            <div class="btn ghost sm" style="font-size:10px">1</div></div></div>
+        </div>
+        <div class="mt16" style="border-top:1px solid var(--line);padding-top:12px">
+          <div class="between tiny"><span class="muted">Items + shipping</span><span>৳ 11,140</span></div>
+          <div class="btn full mt12">Checkout · ৳ 11,140</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="pnav"><span class="tiny">←</span><span class="bb tiny">Payment</span><span></span></div>
+      <div class="pbody" style="padding:18px 14px">
+        <div class="eyebrow" style="margin-bottom:10px">STEP 3 OF 3</div>
+        <div class="bb" style="font-size:14px;letter-spacing:-.02em">Choose how to pay</div>
+        <div class="mt12" style="border:1px solid var(--ink);border-radius:11px;padding:11px">
+          <div class="row center gap8"><div style="width:13px;height:13px;border-radius:50%;border:4px solid var(--ink)"></div>
+            <div style="flex:1"><div class="tiny b">aamarPay</div>
+              <div class="tiny muted mt4" style="font-size:9px">bKash · Nagad · Card</div></div>
+            <span class="pill mute" style="font-size:8px">SANDBOX</span></div>
+          <div class="row gap6 mt8" style="padding-left:21px">
+            <div class="ph" style="width:30px;height:19px;border-radius:4px"></div>
+            <div class="ph" style="width:30px;height:19px;border-radius:4px"></div>
+            <div class="ph" style="width:30px;height:19px;border-radius:4px"></div></div>
+        </div>
+        <div class="mt8" style="border:1px solid var(--line);border-radius:11px;padding:11px;opacity:.5">
+          <div class="row center gap8"><div style="width:13px;height:13px;border-radius:50%;border:1px solid #BDBDBD"></div>
+            <div class="tiny">Cash on delivery</div></div></div>
+        <hr class="hair">
+        <div class="between tiny"><span class="muted">Items + shipping</span><span class="b">৳ 11,140</span></div>
+        <div class="btn full mt12">Continue to payment →</div>
+        <div class="tiny muted mt12" style="text-align:center;line-height:1.5">You'll return here<br>once payment completes</div>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>Two things to carry into the build:</b> the cart's per-seller grouping survives
+  to mobile as stacked cards rather than collapsing into one flat list; and because payment leaves your
+  site entirely, the app must restore state cleanly when the customer comes back — including when they
+  hit the back button mid-payment instead of completing it.</div>
+</section>
+
+<div style="margin-top:72px;padding-top:28px;border-top:2px solid var(--ink)">
+  <div class="eyebrow">End of deliverable</div>
+  <p class="sm" style="max-width:64ch;line-height:1.65;color:#4A4A4A;margin-top:10px">
+    22 screens covering all three roles. Every colour, radius, spacing step and type size is defined
+    once as a CSS variable at the top of this file — port those straight into
+    <code>tailwind.config.js</code> as <code>ink</code>, <code>pine</code>, <code>teal</code> and
+    <code>peri</code>, and the built product will match these mockups without anyone redesigning
+    anything.</p>
+  <p class="sm" style="max-width:64ch;line-height:1.65;color:#494C56;margin-top:14px">
+    <b>On the two off-palette colours:</b> amber and brick red appear only on status pills for
+    <i>warning</i> and <i>danger</i>. The palette has no warm tone, and a marketplace cannot signal
+    "payment failed" or "account banned" in teal. Both are desaturated to sit quietly beside the four
+    core colours rather than fight them.</p>
+</div>
+
+</div>

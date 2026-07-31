@@ -1,0 +1,62 @@
+import axios from 'axios'
+
+// Vite dev proxy forwards /api and /media to Django (see vite.config.js).
+const api = axios.create({ baseURL: '/api' })
+
+const ACCESS_KEY = 'araz_access'
+const REFRESH_KEY = 'araz_refresh'
+
+export const tokenStore = {
+  get access() {
+    return localStorage.getItem(ACCESS_KEY)
+  },
+  get refresh() {
+    return localStorage.getItem(REFRESH_KEY)
+  },
+  set({ access, refresh }) {
+    if (access) localStorage.setItem(ACCESS_KEY, access)
+    if (refresh) localStorage.setItem(REFRESH_KEY, refresh)
+  },
+  clear() {
+    localStorage.removeItem(ACCESS_KEY)
+    localStorage.removeItem(REFRESH_KEY)
+  },
+}
+
+// Attach the access token to every request.
+api.interceptors.request.use((config) => {
+  const token = tokenStore.access
+  if (token) config.headers.Authorization = `Bearer ${token}`
+  return config
+})
+
+// On a 401, try one refresh, then replay the original request. If refresh
+// fails, clear tokens and let the caller/route guard redirect to login.
+let refreshing = null
+api.interceptors.response.use(
+  (res) => res,
+  async (error) => {
+    const original = error.config
+    const status = error.response?.status
+    if (status === 401 && !original._retry && tokenStore.refresh) {
+      original._retry = true
+      try {
+        refreshing =
+          refreshing ||
+          axios.post('/api/auth/refresh/', { refresh: tokenStore.refresh })
+        const { data } = await refreshing
+        refreshing = null
+        tokenStore.set({ access: data.access, refresh: data.refresh })
+        original.headers.Authorization = `Bearer ${data.access}`
+        return api(original)
+      } catch (e) {
+        refreshing = null
+        tokenStore.clear()
+        return Promise.reject(e)
+      }
+    }
+    return Promise.reject(error)
+  },
+)
+
+export default api
