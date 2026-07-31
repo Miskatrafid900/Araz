@@ -151,7 +151,7 @@ export default function VendorProducts() {
       {/* Editor */}
       {editing && (
         <div className="fixed inset-0 z-30 flex items-center justify-center bg-ink/40 p-4" onClick={() => setEditing(null)}>
-          <div className="w-full max-w-lg rounded-bento bg-paper p-6" onClick={(e) => e.stopPropagation()}>
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-bento bg-paper p-6" onClick={(e) => e.stopPropagation()}>
             <h2 className="mb-4 text-lg font-bold text-ink">
               {editing === 'new' ? 'Add product' : 'Edit product'}
             </h2>

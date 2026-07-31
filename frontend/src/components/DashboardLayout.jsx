@@ -12,6 +12,10 @@ export default function DashboardLayout({ title, nav, children }) {
             Araz
           </Link>
           <p className="hidden text-xs text-peri md:mt-1 md:block">{title}</p>
+          {/* Mobile-only logout (the desktop one lives at the sidebar bottom) */}
+          <button onClick={logout} className="text-sm text-peri underline-offset-2 hover:underline md:hidden">
+            Log out
+          </button>
         </div>
         <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:mt-4 md:flex-col md:gap-0.5">
           {nav.map((item) => (

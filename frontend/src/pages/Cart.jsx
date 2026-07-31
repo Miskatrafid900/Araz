@@ -57,7 +57,7 @@ export default function Cart() {
               </div>
               <ul>
                 {g.items.map((it) => (
-                  <li key={it.id} className="flex items-center gap-3 px-4 py-3">
+                  <li key={it.id} className="flex gap-3 px-4 py-3">
                     <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-stone">
                       {it.image ? (
                         <img src={it.image} alt={it.name} className="h-full w-full object-cover" />
@@ -72,32 +72,36 @@ export default function Cart() {
                         {it.name}
                       </Link>
                       <p className="text-sm text-slate">{taka(it.price)} each</p>
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                        <div className="flex items-center rounded-full border border-line">
+                          <button
+                            onClick={() => updateItem(it.id, it.quantity - 1)}
+                            className="px-3 py-1 text-ink hover:text-teal"
+                            aria-label="Decrease"
+                          >
+                            −
+                          </button>
+                          <span className="w-8 text-center text-sm">{it.quantity}</span>
+                          <button
+                            onClick={() => updateItem(it.id, Math.min(it.quantity + 1, it.stock))}
+                            disabled={it.quantity >= it.stock}
+                            className="px-3 py-1 text-ink hover:text-teal disabled:opacity-40"
+                            aria-label="Increase"
+                          >
+                            +
+                          </button>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className="font-semibold text-ink">{taka(it.line_total)}</span>
+                          <button
+                            onClick={() => removeItem(it.id)}
+                            className="text-sm text-bad hover:underline"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      </div>
                     </div>
-                    <div className="flex items-center rounded-full border border-line">
-                      <button
-                        onClick={() => updateItem(it.id, it.quantity - 1)}
-                        className="px-3 py-1 text-ink hover:text-teal"
-                        aria-label="Decrease"
-                      >
-                        −
-                      </button>
-                      <span className="w-8 text-center text-sm">{it.quantity}</span>
-                      <button
-                        onClick={() => updateItem(it.id, Math.min(it.quantity + 1, it.stock))}
-                        disabled={it.quantity >= it.stock}
-                        className="px-3 py-1 text-ink hover:text-teal disabled:opacity-40"
-                        aria-label="Increase"
-                      >
-                        +
-                      </button>
-                    </div>
-                    <div className="w-20 text-right font-semibold text-ink">{taka(it.line_total)}</div>
-                    <button
-                      onClick={() => removeItem(it.id)}
-                      className="text-sm text-bad hover:underline"
-                    >
-                      Remove
-                    </button>
                   </li>
                 ))}
               </ul>
