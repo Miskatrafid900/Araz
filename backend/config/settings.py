@@ -8,6 +8,7 @@ environment-specific values are read from .env via python-decouple.
 from datetime import timedelta
 from pathlib import Path
 
+import dj_database_url
 from decouple import Csv, config
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -18,6 +19,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = config('SECRET_KEY', default='dev-insecure-change-me')
 DEBUG = config('DEBUG', default=True, cast=bool)
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=Csv())
+
+# Railway injects the deploy's public hostname here — trust it automatically
+# so you don't have to hardcode the *.up.railway.app domain in ALLOWED_HOSTS.
+RAILWAY_PUBLIC_DOMAIN = config('RAILWAY_PUBLIC_DOMAIN', default='')
+if RAILWAY_PUBLIC_DOMAIN:
+    ALLOWED_HOSTS.append(RAILWAY_PUBLIC_DOMAIN)
 
 
 # --- Applications -------------------------------------------------------
@@ -51,6 +58,7 @@ INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -81,16 +89,24 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 # --- Database (PostgreSQL) ---------------------------------------------
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': config('DB_NAME', default='araz_marketplace'),
-        'USER': config('DB_USER', default='araz'),
-        'PASSWORD': config('DB_PASSWORD', default='araz_dev_pw'),
-        'HOST': config('DB_HOST', default='localhost'),
-        'PORT': config('DB_PORT', default='5432'),
+# In production (Railway) a single DATABASE_URL is provided. Locally we fall
+# back to the discrete DB_* variables from .env.
+DATABASE_URL = config('DATABASE_URL', default='')
+if DATABASE_URL:
+    DATABASES = {
+        'default': dj_database_url.parse(DATABASE_URL, conn_max_age=600),
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': config('DB_NAME', default='araz_marketplace'),
+            'USER': config('DB_USER', default='araz'),
+            'PASSWORD': config('DB_PASSWORD', default='araz_dev_pw'),
+            'HOST': config('DB_HOST', default='localhost'),
+            'PORT': config('DB_PORT', default='5432'),
+        }
+    }
 
 
 # --- Auth ---------------------------------------------------------------
@@ -140,6 +156,15 @@ CORS_ALLOWED_ORIGINS = config(
 )
 FRONTEND_URL = config('FRONTEND_URL', default='http://localhost:5173')
 
+# Browsers require the exact scheme+host for CSRF-protected POSTs (e.g. the
+# Django admin login) served over HTTPS. Trust the frontend, any explicitly
+# configured origins, and the Railway domain.
+CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', default='', cast=Csv())
+if FRONTEND_URL:
+    CSRF_TRUSTED_ORIGINS.append(FRONTEND_URL)
+if RAILWAY_PUBLIC_DOMAIN:
+    CSRF_TRUSTED_ORIGINS.append(f'https://{RAILWAY_PUBLIC_DOMAIN}')
+
 
 # --- Internationalization ----------------------------------------------
 
@@ -154,9 +179,36 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = 'media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+MEDIA_ROOT = config('MEDIA_ROOT', default=str(BASE_DIR / 'media'))
+
+# WhiteNoise serves the collected static files (Django admin + DRF assets) in
+# production; the compressed manifest storage adds hashing + gzip/br.
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# --- Production hardening / proxy ---------------------------------------
+
+# Railway (and most PaaS) terminate TLS at a proxy and forward the original
+# scheme in this header. Without it Django thinks requests are plain HTTP and
+# would build http:// absolute URLs (e.g. product image URLs) → mixed-content
+# failures on the HTTPS frontend.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+USE_X_FORWARDED_HOST = True
+
+if not DEBUG:
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_SSL_REDIRECT = config('SECURE_SSL_REDIRECT', default=True, cast=bool)
+    SECURE_HSTS_SECONDS = config('SECURE_HSTS_SECONDS', default=0, cast=int)
 
 
 # --- Email --------------------------------------------------------------

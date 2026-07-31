@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import VendorProfile
+from .models import PayoutRequest, VendorProfile
 
 
 class VendorProfileSerializer(serializers.ModelSerializer):
@@ -22,6 +22,23 @@ class VendorProfileSerializer(serializers.ModelSerializer):
         )
 
 
+class PublicVendorSerializer(serializers.ModelSerializer):
+    """Public storefront header — vendor info, badge and rating.
+
+    The product grid and review list are fetched separately (via
+    /api/catalog/products/?vendor=<id> and /api/reviews/?vendor=<id>)."""
+
+    product_count = serializers.IntegerField(read_only=True, required=False)
+
+    class Meta:
+        model = VendorProfile
+        fields = (
+            'id', 'business_name', 'description', 'badge_level',
+            'avg_rating', 'rating_count', 'return_policy', 'shipping_rate',
+            'product_count', 'created_at',
+        )
+
+
 class AdminVendorSerializer(serializers.ModelSerializer):
     """Admin view of a vendor application / account."""
 
@@ -40,3 +57,25 @@ class AdminVendorSerializer(serializers.ModelSerializer):
 
     def get_owner_name(self, obj):
         return f'{obj.user.first_name} {obj.user.last_name}'.strip() or obj.user.email
+
+
+class PayoutRequestSerializer(serializers.ModelSerializer):
+    """A vendor's own payout requests."""
+
+    class Meta:
+        model = PayoutRequest
+        fields = ('id', 'amount', 'status', 'requested_at', 'paid_at')
+        read_only_fields = fields
+
+
+class AdminPayoutSerializer(serializers.ModelSerializer):
+    """Admin view of every payout request, with vendor context."""
+
+    business_name = serializers.CharField(source='vendor.business_name', read_only=True)
+    email = serializers.EmailField(source='vendor.user.email', read_only=True)
+
+    class Meta:
+        model = PayoutRequest
+        fields = ('id', 'business_name', 'email', 'amount', 'status',
+                  'requested_at', 'paid_at')
+        read_only_fields = fields

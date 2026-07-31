@@ -5,6 +5,8 @@ import api from '../../lib/api'
 
 const NAV = [
   { to: '/vendor', label: 'Products', end: true },
+  { to: '/vendor/orders', label: 'Orders' },
+  { to: '/vendor/earnings', label: 'Earnings' },
   { to: '/vendor/settings', label: 'Store settings' },
 ]
 

@@ -1,13 +1,21 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import api from '../lib/api'
+import { useAuth } from '../context/AuthContext'
+import { useCart } from '../context/CartContext'
 import { Button } from '../components/ui'
+import Reviews, { Stars } from '../components/reviews'
 import { badgeLabel, taka } from '../lib/format'
 
 export default function ProductDetail() {
   const { slug } = useParams()
+  const { user } = useAuth()
+  const { addItem } = useCart()
+  const navigate = useNavigate()
   const [product, setProduct] = useState(null)
   const [status, setStatus] = useState('loading')
+  const [adding, setAdding] = useState(false)
+  const [added, setAdded] = useState(false)
 
   useEffect(() => {
     setStatus('loading')
@@ -19,6 +27,25 @@ export default function ProductDetail() {
       })
       .catch(() => setStatus('missing'))
   }, [slug])
+
+  const canBuy = user?.role === 'customer'
+
+  const handleAdd = async (goToCart) => {
+    // Guests are sent to sign in; vendors/admins can't shop.
+    if (!user) return navigate('/login', { state: { from: { pathname: `/products/${slug}` } } })
+    if (!canBuy) return
+    setAdding(true)
+    try {
+      await addItem(product.id, 1)
+      if (goToCart) navigate('/cart')
+      else {
+        setAdded(true)
+        setTimeout(() => setAdded(false), 2000)
+      }
+    } finally {
+      setAdding(false)
+    }
+  }
 
   if (status === 'loading') return <p className="py-16 text-center text-slate">Loading…</p>
   if (status === 'missing')
@@ -32,6 +59,7 @@ export default function ProductDetail() {
     )
 
   return (
+    <>
     <div className="grid gap-8 md:grid-cols-2">
       <div className="aspect-square overflow-hidden rounded-bento border border-line bg-stone">
         {product.image ? (
@@ -50,6 +78,16 @@ export default function ProductDetail() {
           </span>
         )}
         <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-ink">{product.name}</h1>
+
+        {product.review_count > 0 && (
+          <div className="mt-2 flex items-center gap-2">
+            <Stars value={product.review_avg} />
+            <span className="text-sm text-slate">
+              {Number(product.review_avg).toFixed(1)} · {product.review_count} review
+              {product.review_count === 1 ? '' : 's'}
+            </span>
+          </div>
+        )}
 
         <Link
           to={`/store/${product.vendor_id}`}
@@ -70,10 +108,16 @@ export default function ProductDetail() {
         <p className="mt-4 whitespace-pre-line text-ink/80">{product.description || 'No description provided.'}</p>
 
         <div className="mt-6 flex gap-3">
-          <Button disabled={product.stock === 0}>Add to cart</Button>
-          <Button variant="line" disabled>Buy now</Button>
+          <Button disabled={product.stock === 0 || adding} onClick={() => handleAdd(false)}>
+            {added ? 'Added ✓' : 'Add to cart'}
+          </Button>
+          <Button variant="line" disabled={product.stock === 0 || adding} onClick={() => handleAdd(true)}>
+            Buy now
+          </Button>
         </div>
-        <p className="mt-2 text-xs text-slate">Cart &amp; checkout arrive in Phase 4.</p>
+        {user && !canBuy && (
+          <p className="mt-2 text-xs text-slate">Shopping is available on customer accounts.</p>
+        )}
 
         <dl className="mt-8 space-y-3 rounded-bento border border-line bg-paper p-4 text-sm">
           <div className="flex justify-between">
@@ -87,5 +131,8 @@ export default function ProductDetail() {
         </dl>
       </div>
     </div>
+
+    <Reviews product={product.id} title="Product reviews" />
+    </>
   )
 }

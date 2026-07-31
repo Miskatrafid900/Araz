@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { useCart } from '../context/CartContext'
 
 /* Public marketplace chrome: top nav with search, category link, auth state. */
 export default function MarketLayout() {
   const { user, logout } = useAuth()
+  const { count } = useCart()
   const navigate = useNavigate()
   const [q, setQ] = useState('')
 
@@ -37,6 +39,21 @@ export default function MarketLayout() {
             {dashHref && (
               <NavLink to={dashHref} className="font-medium text-teal">
                 Dashboard
+              </NavLink>
+            )}
+            {user?.role === 'customer' && (
+              <NavLink to="/orders" className="hidden text-ink hover:text-teal sm:block">
+                Orders
+              </NavLink>
+            )}
+            {(!user || user.role === 'customer') && (
+              <NavLink to="/cart" className="relative text-ink hover:text-teal" aria-label="Cart">
+                Cart
+                {count > 0 && (
+                  <span className="absolute -right-3 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-teal px-1 text-[10px] font-semibold text-paper">
+                    {count}
+                  </span>
+                )}
               </NavLink>
             )}
             {user ? (

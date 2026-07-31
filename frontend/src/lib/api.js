@@ -1,7 +1,11 @@
 import axios from 'axios'
 
-// Vite dev proxy forwards /api and /media to Django (see vite.config.js).
-const api = axios.create({ baseURL: '/api' })
+// In dev, VITE_API_URL is empty and the Vite proxy forwards /api and /media to
+// Django (see vite.config.js). In production (Vercel) set VITE_API_URL to the
+// backend's public URL, e.g. https://araz-api.up.railway.app
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+
+const api = axios.create({ baseURL: `${API_BASE}/api` })
 
 const ACCESS_KEY = 'araz_access'
 const REFRESH_KEY = 'araz_refresh'
@@ -43,7 +47,7 @@ api.interceptors.response.use(
       try {
         refreshing =
           refreshing ||
-          axios.post('/api/auth/refresh/', { refresh: tokenStore.refresh })
+          axios.post(`${API_BASE}/api/auth/refresh/`, { refresh: tokenStore.refresh })
         const { data } = await refreshing
         refreshing = null
         tokenStore.set({ access: data.access, refresh: data.refresh })

@@ -43,14 +43,25 @@ class ProductDetailSerializer(serializers.ModelSerializer):
         source='vendor.shipping_rate', max_digits=8, decimal_places=2, read_only=True
     )
     category = CategorySerializer(read_only=True)
+    review_avg = serializers.SerializerMethodField()
+    review_count = serializers.SerializerMethodField()
 
     class Meta:
         model = Product
         fields = (
             'id', 'name', 'slug', 'description', 'price', 'stock', 'image',
             'is_active', 'category', 'vendor_id', 'vendor_name', 'vendor_rating',
-            'vendor_badge', 'return_policy', 'shipping_rate', 'created_at',
+            'vendor_badge', 'return_policy', 'shipping_rate', 'review_avg',
+            'review_count', 'created_at',
         )
+
+    def get_review_avg(self, obj):
+        from django.db.models import Avg
+        avg = obj.reviews.aggregate(v=Avg('rating'))['v']
+        return round(avg, 2) if avg is not None else None
+
+    def get_review_count(self, obj):
+        return obj.reviews.count()
 
 
 class VendorProductSerializer(serializers.ModelSerializer):

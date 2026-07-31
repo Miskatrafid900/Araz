@@ -3,11 +3,7 @@ import DashboardLayout from '../../components/DashboardLayout'
 import { Button } from '../../components/ui'
 import api from '../../lib/api'
 import { taka } from '../../lib/format'
-
-const NAV = [
-  { to: '/admin', label: 'Vendor queue', end: true },
-  { to: '/admin/users', label: 'Accounts' },
-]
+import { ADMIN_NAV } from './nav'
 
 const TABS = ['pending', 'approved', 'rejected', '']
 
@@ -34,7 +30,7 @@ export default function AdminVendors() {
   }
 
   return (
-    <DashboardLayout title="Admin console" nav={NAV}>
+    <DashboardLayout title="Admin console" nav={ADMIN_NAV}>
       <h1 className="text-2xl font-extrabold tracking-tight text-ink">Vendor verification</h1>
 
       <div className="my-4 flex gap-2">

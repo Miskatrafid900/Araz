@@ -10,3 +10,22 @@ export const badgeLabel = {
   trusted: 'Trusted',
   top: 'Top Rated',
 }
+
+export const shipLabel = {
+  placed: 'Placed',
+  shipped: 'Shipped',
+  delivered: 'Delivered',
+}
+
+// Tailwind classes for a shipping-status pill.
+export const shipTone = {
+  placed: 'bg-stone text-slate',
+  shipped: 'bg-peri/30 text-peri-dk',
+  delivered: 'bg-teal/10 text-teal',
+}
+
+export const payLabel = {
+  pending: 'Payment pending',
+  paid: 'Paid',
+  failed: 'Payment failed',
+}
