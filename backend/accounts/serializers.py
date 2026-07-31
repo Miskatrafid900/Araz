@@ -61,6 +61,23 @@ class RegisterSerializer(serializers.ModelSerializer):
         return user
 
 
+class AdminUserSerializer(serializers.ModelSerializer):
+    """Admin view of any account for the moderation table."""
+
+    full_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = User
+        fields = (
+            'id', 'email', 'full_name', 'role', 'phone',
+            'is_banned', 'ban_reason', 'date_joined',
+        )
+        read_only_fields = fields
+
+    def get_full_name(self, obj):
+        return f'{obj.first_name} {obj.last_name}'.strip() or obj.email
+
+
 class BannedAwareTokenSerializer(TokenObtainPairSerializer):
     """JWT login that blocks banned accounts and returns the user profile
     alongside the tokens."""
